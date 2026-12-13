@@ -1,0 +1,6 @@
+# Never commit station data: TOCs and IXL logs stay on your own computer
+*.xls
+*.xlsx
+*.xlsm
+*.csv
+*.zip
