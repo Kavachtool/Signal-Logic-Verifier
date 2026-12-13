@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal logic verifier</title>
+<meta name="claude:search" content="A tool that checks a day of signalling event data against a table of signal-to-signal route logic. Load a logic sheet and an event log (Excel or CSV) and it counts how often each logic was set and lists every movement or signal clearance that happened while a condition was unmet, with time, signal and the failed condition. Looks like a clean report with a blue header band, file drop zones and result tables. Also called an interlocking log checker or route logic audit.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e6eef7);--mut:light-dark(#4f6178,#9fb2c8);--line:light-dark(#dbe4ee,#22344c);--card:light-dark(#f4f8fc,#112036);--sky:#4fb3e8;--skyd:light-dark(#4fb3e8,#16466b);--acc:#ff7a1a;--ok:light-dark(#1d7f4e,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,"Segoe UI",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--skyd);color:#0b1726;padding:28px 0 30px}
+header h1{font-size:clamp(30px,5vw,46px);color:light-dark(#0b1726,#fff)}
+header p{margin:8px 0 0;max-width:66ch;color:light-dark(#10223a,#d6e6f5)}
+.drops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:22px}
+.drop{background:light-dark(#fff,#0b1726);color:var(--ink);border-radius:14px;padding:18px;border:2px dashed transparent;transition:border-color .15s}
+.drop.over{border-color:var(--acc)}
+.drop h2{font-size:20px}.drop .hint{color:var(--mut);font-size:14px;margin:4px 0 12px}
+.drop .st{font-size:14px;margin-top:10px;color:var(--mut)}.drop .st b{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:#10223a;color:#fff;border-color:#10223a}:root[data-theme=dark] button.pri{background:var(--sky);color:#0b1726;border-color:var(--sky)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.pri{background:var(--sky);color:#0b1726;border-color:var(--sky)}}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+select,input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+main section{padding:28px 0;border-bottom:1px solid var(--line)}
+main h2{font-size:26px;margin-bottom:12px}
+.err{background:light-dark(#fff1e8,#3a1f0c);border-left:4px solid var(--acc);padding:10px 14px;border-radius:8px;margin-top:12px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.fig{background:var(--card);border-radius:12px;padding:14px 16px}.fig b{display:block;font:600 34px/1.1 Outfit,Inter,system-ui,sans-serif}.fig span{color:var(--mut);font-size:14px}
+.fig.bad b{color:var(--acc)}
+.finding{font-size:clamp(22px,3vw,30px);margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13px}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;background:var(--card);white-space:nowrap}
+.tag.m{background:var(--acc);color:#1b0d00}.tag.n{background:light-dark(#ffe1c9,#5a2c08)}
+.un{margin:0;padding:0;list-style:none}.un li{white-space:normal}.un em{font-style:normal;color:var(--acc);font-weight:600}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:var(--sky)}
+.bars div{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 3em;gap:10px;align-items:center;padding:4px 0;font-size:15px}
+.bars .bar i{background:var(--acc)}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:10px}
+.map label{display:block;font-size:14px;color:var(--mut)}.map select{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{display:flex;gap:6px;align-items:center;background:var(--card);padding:6px 10px;border-radius:8px;color:var(--ink);min-height:36px}
+.mt td{vertical-align:top}.mt input,.mt select{font-size:14px;min-height:36px}button.chip{min-height:32px;padding:0 8px;font-size:13px;font-family:ui-monospace,monospace;margin:2px 0}
+details{background:var(--card);border-radius:12px;padding:12px 16px;margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:28px}
+code{background:var(--card);padding:1px 5px;border-radius:5px;font-size:14px;overflow-wrap:anywhere}
+.note{color:var(--mut);font-size:14px}
+.hidden{display:none!important}.miss{color:var(--acc)}.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px;margin-bottom:14px}.ty{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:10px;padding:10px 12px;font-size:14px}.ty>b{font:600 24px/1.1 Outfit,Inter,system-ui,sans-serif;min-width:2.2em}.ty.f>b{color:var(--acc)}.tl{background:none;padding:4px 0;margin-top:6px}.tl summary{font-weight:500;font-size:14px;color:var(--mut)}.tl ol{margin:6px 0 0;padding-left:0;list-style:none;max-height:360px;overflow:auto;font-size:14px;min-width:260px}.tl li{padding:4px 0 4px 8px;border-left:3px solid var(--line)}.tl li.ok{border-color:var(--sky)}.tl li.bad{border-color:var(--acc)}.miss b{font-weight:600;font-size:13px}body:not(.kv) .kvo,body.kv .gen,body:not(.gas) .gasonly{display:none}
+header{padding:16px 0 18px}header h1{font-size:clamp(24px,3.5vw,32px)}header p{margin:4px 0 0}
+.drops{margin-top:12px;gap:12px}.drop{padding:12px 14px}.drop h2{font-size:17px}.drop .hint{margin:2px 0 8px}
+main section{padding:18px 0}#setup{padding:10px 0}
+.figs{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.fig{padding:8px 12px}.fig b{font-size:24px}.fig span{font-size:13px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.pill{min-height:34px;padding:0 12px;border-radius:99px;font-size:14px}.pill b{margin-right:6px}.pill.f b{color:var(--acc)}.pill.on{outline:2px solid var(--sky)}
+#vt td{padding:6px 8px}#vt .t{white-space:nowrap;font-variant-numeric:tabular-nums}.ns{font-size:14px;margin-bottom:2px}.ns b{font-variant-numeric:tabular-nums}.ns .x{color:var(--acc)}.ns .o{color:var(--ok)}
+.tocs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.toc{display:inline-flex;align-items:center;gap:4px;background:var(--card);border-radius:8px;padding:2px 4px 2px 8px;font-size:13px;color:var(--ink)}.toc b{color:var(--ink)}
+button.x{min-height:28px;padding:0 8px;border:0;background:none;font-size:16px;color:var(--mut)}button.lk{min-height:28px;padding:0 6px;border:0;background:none;font-size:13px;color:var(--ink);text-decoration:underline}
+#stations{background:light-dark(#fff,#0b1726);border-radius:12px;padding:8px 10px}button.stn{min-height:38px;font-size:14px}button.stn.on{background:var(--ink);color:var(--bg)}button.stn.on .note{color:inherit;opacity:.8}
+.tv{padding:4px 10px;margin-top:6px;font-size:13px}.tv summary{font-weight:500;min-height:22px;font-size:13px}.tv ul{margin:4px 0;padding-left:4px;list-style:none}.tv li.ok{color:var(--ok)}.tv li.bad{color:var(--acc)}.gapw{background:light-dark(#fff1e8,#3a1f0c);border:2px solid var(--acc);border-radius:12px;padding:10px 14px;margin-bottom:14px}.gapw ul{margin:6px 0 0;padding-left:20px}.tag.gp{background:var(--acc);color:#1b0d00;white-space:normal}td.why{font-size:13px;white-space:nowrap}td.why b{color:var(--acc)}.sxbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:16px 0 4px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}.sxb{min-height:36px;font-size:14px;border-radius:99px}.sxb.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pill.on{background:var(--ink);color:var(--bg)}.pill.on b{color:inherit}.pill.ok{display:inline-flex;align-items:center;min-height:34px}.tfrow{margin:6px 0 8px}input[type=search]{font:inherit;font-size:15px;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.idle table{width:auto}.idle td{padding:4px 14px 4px 0}.idle h4{margin:12px 0 4px;font-size:15px}
+
+/* ---- modern skin ---- */
+:root{--bg:light-dark(#f4f7fb,#0a1422);--card:light-dark(#eef3f9,#13233a);--panel:light-dark(#fff,#0f1d31);--line:light-dark(#e1e8f0,#1f3149);--sh:0 1px 2px rgba(16,34,58,.06),0 6px 20px rgba(16,34,58,.06)}
+body{font-size:15px}
+header{background:linear-gradient(135deg,#4fb3e8 0%,#2f8fd0 55%,#1e6fae 100%);padding:22px 0 24px}
+header h1,header p{color:#fff!important}header h1{letter-spacing:-.01em}
+.drop{background:var(--panel);box-shadow:var(--sh);border-radius:16px;border:2px dashed transparent;padding:16px 18px}
+.drop h2{display:flex;align-items:center;gap:10px;font-size:18px}.drop h2 i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--sky);color:#06213a;font-size:14px;font-weight:700}
+.drop .btn.pri,label.btn.pri{background:#10223a;color:#fff;border-color:#10223a;border-radius:10px}
+#stations{background:var(--panel);box-shadow:var(--sh);border-radius:14px}
+main section{border-bottom:0}
+#results>*{max-width:100%}
+.fig{background:var(--panel);box-shadow:var(--sh);border-radius:14px}
+.pill{background:var(--panel);box-shadow:var(--sh);border:1px solid var(--line)}
+details{background:var(--panel);box-shadow:var(--sh);border-radius:14px}
+.scroll{background:var(--panel);border-radius:14px;box-shadow:var(--sh)}
+table th{position:sticky;top:0;background:var(--panel);z-index:1;text-transform:uppercase;letter-spacing:.04em;font-size:11.5px}
+#vt tbody tr:hover,#rt tbody tr:hover{background:light-dark(#f7fafd,#12223a)}
+.tv,.mr .scroll,.idle .scroll{box-shadow:none;background:var(--card)}
+button,.btn,select,input[type=text]{border-radius:10px}
+.lib{display:grid;gap:6px}.lib .toc{display:flex;align-items:stretch;padding:0;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.lib .toc.on{border-color:var(--sky);background:light-dark(#e6f4fc,#12314c)}
+.lib .tg{flex:1;display:grid;grid-template-columns:auto 1fr;column-gap:10px;text-align:left;border:0;background:none;min-height:44px;padding:6px 10px}
+.lib .tg b{grid-row:span 2;align-self:center;font-size:15px;min-width:3.2em;padding:2px 8px;border-radius:8px;background:var(--panel);text-align:center}.lib .toc.on .tg b{background:var(--sky);color:#06213a}
+.lib .tg span{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lib .tg small{color:var(--mut);font-size:12px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.bars div{grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.5em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header><div class="w">
+<h1>Signal logic verifier</h1>
+<p>Checks every route logic in the TOC against the IXL relay log. Files stay on your device.</p>
+<div class="drops">
+ <div class="drop" id="dz-logic"><h2><i>1</i>TOC library</h2><div class="hint">Add Kavach TOCs once (.xls/.xlsx, any number of stations). They are saved and picked automatically by station code.</div>
+  <div class="row"><label class="btn pri" style="display:inline-flex;align-items:center" for="f-logic">Add TOC files</label><input type="file" id="f-logic" multiple accept=".xls,.xlsx,.xlsm,.csv,.txt"><select id="s-logic" class="hidden" aria-label="Sheet"></select></div>
+  <div class="st" id="st-logic">Or drop a file here.</div></div>
+ <div class="drop" id="dz-events"><h2><i>2</i>IXL logs</h2><div class="hint">Select all log files of the day, for one or many stations.</div>
+  <div class="row"><label class="btn pri" style="display:inline-flex;align-items:center" for="f-events">Choose IXL files</label><input type="file" id="f-events" multiple accept=".xls,.xlsx,.xlsm,.csv,.txt"><select id="s-events" class="hidden" aria-label="Sheet"></select></div>
+  <div class="st" id="st-events">Or drop a file here.</div></div>
+</div>
+<div class="row hidden" id="stations" style="margin-top:12px"></div>
+
+</div></header>
+<main class="w">
+<section id="setup">
+ <details id="set"><summary>Settings: columns, timings and relay naming rules</summary>
+ <div id="map-logic"></div><div id="map-events"></div>
+ <div class="map">
+  <div class="kvo"><label for="settle">Seconds to wait after a signal goes off before checking its conditions (relays settle)</label><input type="text" id="settle" value="3" inputmode="numeric"></div>
+  <div class="kvo"><label for="pbk">Seconds a point may show neither NWKR nor RWKR while it moves (longer is reported as point blank)</label><input type="text" id="pbk" value="30" inputmode="numeric"></div>
+  <div class="kvo"><label for="pend">Minutes a train may still enter after its signal goes back to red</label><input type="text" id="pend" value="5" inputmode="numeric"></div>
+  <details class="kvo" style="grid-column:1/-1;margin-top:0"><summary>Relay naming rules for this TOC</summary>
+   <p class="note">Relay names change from TOC to TOC. Each rule lists patterns separated by <code>|</code>, tried in order. <code>{s}</code> is a signal name from the TOC, <code>{p}</code> a point number, <code>{t}</code> a track name, <code>{lc}</code> an LC number, <code>{entry}</code>/<code>{exit}</code> the route's signals, and <code>*</code> matches anything, such as a station prefix like <code>AIP2_K_STN_</code>. Your rules are remembered in this browser.</p>
+   <div class="map" id="naming"></div>
+   <div class="row" style="margin-top:10px"><button id="b-nreset">Reset to defaults</button></div>
+  </details>
+  <div class="gen"><label for="mw">Movement states (a From signal changing to one of these counts as a movement)</label><input type="text" id="mw" value="PASSED, MOVE, MOVEMENT, CROSSED"></div>
+  <div class="gen"><label for="cw">Signal cleared states (signal going to one of these counts as the logic being set)</label><input type="text" id="cw" value="GREEN, YELLOW, YY, DOUBLE YELLOW, OFF, PROCEED"></div>
+  <div><label for="df">Dates like 03/04/2026 mean</label><select id="df"><option value="1">Day / month / year</option><option value="0">Month / day / year</option></select></div>
+ </div>
+ <details class="gen"><summary>Expected file format</summary>
+ <p><b>Logic sheet</b>: one row per logic. Required: <code>From Signal</code> and <code>Conditions</code>. Optional: <code>Logic ID</code>, <code>To Signal</code>, <code>Movement Trigger</code>. You can also split conditions over several columns whose header contains "Condition".</p>
+ <div class="scroll"><table><thead><tr><th>Logic ID</th><th>From Signal</th><th>To Signal</th><th>Conditions</th><th>Movement Trigger</th></tr></thead><tbody>
+ <tr><td>R1</td><td>S1</td><td>S3</td><td>P101=N; P102=N; TC12=CLEAR; S6=RED</td><td></td></tr>
+ <tr><td>R3</td><td>S2</td><td>S5</td><td>P103=N; TC21=CLEAR; TC22=CLEAR</td><td>TC21=OCCUPIED</td></tr></tbody></table></div>
+ <p>Conditions are <code>Element=State</code>, separated by <code>;</code> or new lines. Use <code>!=</code> for "must not be", and <code>/</code> for alternatives, such as <code>S6=RED/YELLOW</code>.</p>
+ <p><b>Event data</b>: one row per state change, with <code>Time</code>, <code>Element</code> and <code>State</code>. Times can be Excel times, <code>2026-12-11 09:29:51</code>, <code>11/12/2026 09:29:51</code> or <code>09:29:51</code>.</p>
+ <div class="scroll"><table><thead><tr><th>Time</th><th>Element</th><th>State</th></tr></thead><tbody><tr><td>2026-12-11 09:29:04</td><td>S1</td><td>GREEN</td></tr><tr><td>2026-12-11 09:29:51</td><td>S1</td><td>PASSED</td></tr></tbody></table></div>
+ <p><b>How it decides</b>: it replays the events in time order and keeps the latest state of every element. A movement is the From signal changing to a movement state, or the logic's own Movement Trigger. At that moment, before the trigger row is applied, every condition must hold. If several logics start at the same signal, the movement is fine when any of them holds; otherwise the closest one is reported. A logic counts as set when its signal clears while all its conditions hold. Elements not seen yet in the data count as unknown, so not met.</p>
+
+ </details>
+ </details>
+ <div id="warn"></div>
+</section>
+<section id="results" class="hidden"></section>
+</main>
