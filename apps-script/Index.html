@@ -85,22 +85,40 @@ button,.btn,select,input[type=text]{border-radius:10px}
 .lib .tg span{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lib .tg small{color:var(--mut);font-size:12px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.bars div{grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.5em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.mods{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.modb{min-height:36px;font-size:14px;border-radius:99px;background:light-dark(#fff,#0b1726)}.modb.on{background:#10223a;color:#fff;border-color:#10223a}
+#rm .rmdrop{background:var(--card);border:2px dashed var(--line)}#rm .rmdrop.over{border-color:var(--acc)}
+.rchips{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px}
+.rchip{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0;background:var(--bg)}.rchip.on{border-color:var(--ok)}.rchip.opt{border-style:dashed}
+.rchip div{min-width:0;flex:1}.rchip small{display:block;color:var(--mut);overflow-wrap:anywhere;font-size:13px}
+.rchip .mark{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:2px}.rchip.on .mark{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+#rm label.rc{display:flex;gap:8px;align-items:flex-start;margin:8px 0}#rm input[type=number]{font:inherit;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+#rm textarea{width:100%;min-height:150px;font:13px ui-monospace,Consolas,monospace;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}
+.rmwrap{max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:10px}.rmt{font-size:14px}.rmt th{position:sticky;top:0;background:var(--bg);z-index:1;white-space:nowrap}
+.rmt td.m{font-family:ui-monospace,Consolas,monospace;font-size:13px;white-space:nowrap}.rmt td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rmt input.rel{width:200px;min-height:34px;font:13px ui-monospace,Consolas,monospace}
+.rmt tr.check td:first-child{box-shadow:inset 3px 0 var(--acc)}.rmt tr.pass td:first-child{box-shadow:inset 3px 0 var(--ok)}
+.res{font-weight:700;font-size:12px;padding:2px 8px;border-radius:99px;display:inline-block}.res.pass{background:light-dark(#e4f3eb,#14301f);color:var(--ok)}.res.check{background:var(--acc);color:#1b0d00}
+.secs{gap:6px}.secs select,.secs input{min-height:36px;font-size:14px}.secs button{min-height:36px;font-size:14px}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <header><div class="w">
-<h1>Signal logic verifier</h1>
-<p>Checks every route logic in the TOC against the IXL relay log. Files stay on your device.</p>
+<nav id="mods" class="mods" aria-label="Module"></nav>
+<h1 id="app-title">Signal logic verifier</h1>
+<p id="app-lead">Checks every route logic in the TOC against the IXL relay log. Files stay on your device.</p>
+<div class="mod-sv">
 <div class="drops">
  <div class="drop" id="dz-logic"><h2><i>1</i>TOC library</h2><div class="hint">Add Kavach TOCs once (.xls/.xlsx, any number of stations). They are saved and picked automatically by station code.</div>
   <div class="row"><label class="btn pri" style="display:inline-flex;align-items:center" for="f-logic">Add TOC files</label><input type="file" id="f-logic" multiple accept=".xls,.xlsx,.xlsm,.csv,.txt"><select id="s-logic" class="hidden" aria-label="Sheet"></select></div>
-  <div class="st" id="st-logic">Or drop a file here.</div></div>
+  <div class="st" id="st-logic">Or drop a file here.</div>
+  <div class="row secs" id="secs" style="margin-top:8px"></div></div>
  <div class="drop" id="dz-events"><h2><i>2</i>IXL logs</h2><div class="hint">Select all log files of the day, for one or many stations.</div>
   <div class="row"><label class="btn pri" style="display:inline-flex;align-items:center" for="f-events">Choose IXL files</label><input type="file" id="f-events" multiple accept=".xls,.xlsx,.xlsm,.csv,.txt"><select id="s-events" class="hidden" aria-label="Sheet"></select></div>
   <div class="st" id="st-events">Or drop a file here.</div></div>
 </div>
 <div class="row hidden" id="stations" style="margin-top:12px"></div>
+</div>
 
 </div></header>
-<main class="w">
+<main class="w mod-sv">
 <section id="setup">
  <details id="set"><summary>Settings: columns, timings and relay naming rules</summary>
  <div id="map-logic"></div><div id="map-events"></div>
@@ -113,26 +131,62 @@ button,.btn,select,input[type=text]{border-radius:10px}
    <div class="map" id="naming"></div>
    <div class="row" style="margin-top:10px"><button id="b-nreset">Reset to defaults</button></div>
   </details>
-  <div class="gen"><label for="mw">Movement states (a From signal changing to one of these counts as a movement)</label><input type="text" id="mw" value="PASSED, MOVE, MOVEMENT, CROSSED"></div>
-  <div class="gen"><label for="cw">Signal cleared states (signal going to one of these counts as the logic being set)</label><input type="text" id="cw" value="GREEN, YELLOW, YY, DOUBLE YELLOW, OFF, PROCEED"></div>
   <div><label for="df">Dates like 03/04/2026 mean</label><select id="df"><option value="1">Day / month / year</option><option value="0">Month / day / year</option></select></div>
  </div>
- <details class="gen"><summary>Expected file format</summary>
- <p><b>Logic sheet</b>: one row per logic. Required: <code>From Signal</code> and <code>Conditions</code>. Optional: <code>Logic ID</code>, <code>To Signal</code>, <code>Movement Trigger</code>. You can also split conditions over several columns whose header contains "Condition".</p>
- <div class="scroll"><table><thead><tr><th>Logic ID</th><th>From Signal</th><th>To Signal</th><th>Conditions</th><th>Movement Trigger</th></tr></thead><tbody>
- <tr><td>R1</td><td>S1</td><td>S3</td><td>P101=N; P102=N; TC12=CLEAR; S6=RED</td><td></td></tr>
- <tr><td>R3</td><td>S2</td><td>S5</td><td>P103=N; TC21=CLEAR; TC22=CLEAR</td><td>TC21=OCCUPIED</td></tr></tbody></table></div>
- <p>Conditions are <code>Element=State</code>, separated by <code>;</code> or new lines. Use <code>!=</code> for "must not be", and <code>/</code> for alternatives, such as <code>S6=RED/YELLOW</code>.</p>
- <p><b>Event data</b>: one row per state change, with <code>Time</code>, <code>Element</code> and <code>State</code>. Times can be Excel times, <code>2026-12-11 09:29:51</code>, <code>11/12/2026 09:29:51</code> or <code>09:29:51</code>.</p>
- <div class="scroll"><table><thead><tr><th>Time</th><th>Element</th><th>State</th></tr></thead><tbody><tr><td>2026-12-11 09:29:04</td><td>S1</td><td>GREEN</td></tr><tr><td>2026-12-11 09:29:51</td><td>S1</td><td>PASSED</td></tr></tbody></table></div>
- <p><b>How it decides</b>: it replays the events in time order and keeps the latest state of every element. A movement is the From signal changing to a movement state, or the logic's own Movement Trigger. At that moment, before the trigger row is applied, every condition must hold. If several logics start at the same signal, the movement is fine when any of them holds; otherwise the closest one is reported. A logic counts as set when its signal clears while all its conditions hold. Elements not seen yet in the data count as unknown, so not met.</p>
-
- </details>
  </details>
  <div id="warn"></div>
 </section>
 <section id="results" class="hidden"></section>
 </main>
+<main class="w hidden" id="rm">
+<section>
+ <div class="drop rmdrop" id="rm-drop"><h2>Files</h2><div class="hint">Template (Kavach Relay column) and DL report for name matching, plus the IXL log for the comparison. Drop them here in any order; several DL report or IXL files are joined.</div>
+  <div class="row"><label class="btn pri" style="display:inline-flex;align-items:center" for="rm-file">Choose files</label><input type="file" id="rm-file" multiple accept=".xls,.xlsx,.xlsm,.csv,.txt"></div>
+  <ul class="rchips" id="rm-chips"></ul>
+  <p class="note" id="rm-msg" role="status" aria-live="polite"></p></div>
+ <details id="rm-settings"><summary>Settings</summary>
+  <p class="note">The first three settings and the next two options only apply when comparing with the IXL file.</p>
+  <div class="map">
+   <label>Time limit (seconds)<br><small class="note">A pickup or drop inside this limit counts as matching.</small><input type="number" id="rm-lim" min="0" step="0.5"></label>
+   <label>Pass when this % of events match<br><small class="note">Share of the day's events that must be inside the limit.</small><input type="number" id="rm-pct" min="1" max="100"></label>
+   <label>Clock difference (seconds)<br><small class="note">Kavach minus railway. Leave empty to find it automatically.</small><input type="number" id="rm-off" step="0.1" placeholder="automatic"></label>
+   <label>Event shown in the final sheet<br><small class="note">Every event is checked; one is shown per line.</small><select id="rm-rep"><option value="median">Typical (median)</option><option value="first">First of the day</option><option value="worst">Worst</option><option value="best">Best</option></select></label>
+  </div>
+  <label class="rc"><input type="checkbox" id="rm-auto"><span><b>Use the relay found by time when the name does not fit.</b> Turn off to keep the name match and only list the recommendations.</span></label>
+  <label class="rc"><input type="checkbox" id="rm-inv"><span><b>Also try the opposite event.</b> Some Kavach pickups are logged as a drop on the railway side, and the reverse.</span></label>
+  <label class="rc"><input type="checkbox" id="rm-keep"><span><b>Keep names already in the template.</b> If the template has a Railway Relay column filled in, those names are tried first.</span></label>
+ </details>
+ <details id="rm-rules"><summary>Rules</summary>
+  <p class="note">One rule per line. <code>hecr or hbpr</code> uses a BPR signal when a number has no ECR one, <code>ignore k</code> also tries the name without k, <code>wkr = wk1r</code> tries WK1R before WKR, <code>skip text</code> leaves out Kavach names that start with that text. Lines starting with # are off.</p>
+  <textarea id="rm-simple" spellcheck="false" aria-label="Rules"></textarea>
+  <p><button type="button" id="rm-reset">Reset rules</button></p>
+ </details>
+</section>
+<section id="rm-out" hidden>
+ <h2>Pickup and drop comparison</h2>
+ <div class="figs" id="rm-summary"></div>
+ <p class="note" id="rm-window"></p>
+ <div id="rm-tools">
+  <div class="row" style="margin:10px 0"><button type="button" class="pri" id="rm-dlx">Download final sheet (.xlsx)</button><button type="button" id="rm-dlc">Download template with names (.csv)</button></div>
+  <div class="row tfrow"><div id="rm-filters" class="pills" role="group" aria-label="Show"></div><input type="search" id="rm-q" placeholder="Search a relay" aria-label="Search a relay" style="flex:1 1 200px"></div>
+  <div class="scroll rmwrap"><table class="rmt"><thead><tr><th>Kavach relay</th><th>Event</th><th>Railway relay</th><th>Railway time</th><th>Kavach time</th><th>Diff (s)</th><th>Events inside</th><th>Result</th><th>How it was found</th></tr></thead><tbody id="rm-tbody"></tbody></table></div>
+  <p class="note" id="rm-more"></p>
+  <p class="note">To change a line, type another relay name in the Railway relay box, or press a Use button. Only that relay is checked again. The difference is Kavach time minus railway time.</p>
+ </div>
+</section>
+<section id="rm-nameOut" hidden>
+ <h2>Relay names</h2>
+ <div class="figs" id="rm-nsummary"></div>
+ <div class="row" style="margin:10px 0"><button type="button" class="pri" id="rm-ndl">Download template with names (.csv)</button></div>
+ <div class="row tfrow"><div id="rm-nfilters" class="pills" role="group" aria-label="Show"></div><input type="search" id="rm-nq" placeholder="Search a relay" aria-label="Search a relay" style="flex:1 1 200px"></div>
+ <div class="scroll rmwrap"><table class="rmt"><thead><tr><th>Kavach relay</th><th>Railway relay</th><th>How it was found</th><th>Other names that fit</th></tr></thead><tbody id="rm-ntbody"></tbody></table></div>
+ <p class="note" id="rm-nmore"></p>
+ <p class="note">To change a line, type a relay name from the DL report in the Railway relay box, or press a Use button.</p>
+</section>
+
+<datalist id="rm-names"></datalist>
+</main>
+
 <script>
 {
 const norm=v=>String(v??'').trim().toUpperCase();
@@ -206,23 +260,6 @@ function autoMap(kind,headers){
       else if(m[role]==null&&re.test(h)){m[role]=i;return}}});
   return m}
 /* ---------- conditions ---------- */
-function parseCond(s){
-  s=String(s).trim();if(!s)return null;
-  const m=s.match(/^(.+?)\s*(!=|<>|=|:)\s*(.+)$/);
-  if(!m)return {bad:true,text:s};
-  return {el:norm(m[1]),neg:m[2]!=='='&&m[2]!==':',vals:new Set(m[3].split('/').map(norm)),text:`${m[1].trim()} ${m[2]==='='||m[2]===':'?'=':'≠'} ${m[3].trim()}`}}
-const splitConds=t=>String(t??'').split(/[;,\n|]+|\s+AND\s+/i).map(parseCond).filter(Boolean);
-function buildLogics(rows,map){
-  const h=headerRow(rows),out=[],warn=[];
-  for(let i=h+1;i<rows.length;i++){const r=rows[i]||[];
-    const from=norm(r[map.from]);if(!from)continue;
-    const to=map.to!=null?norm(r[map.to]):'';
-    const conds=[];for(const ci of map.cond||[])for(const c of splitConds(r[ci])){if(c.bad)warn.push(`Row ${i+1}: "${c.text}" has no "=" so it was skipped`);else conds.push(c)}
-    let trigger=null;if(map.trigger!=null&&String(r[map.trigger]??'').trim()){trigger=parseCond(r[map.trigger]);if(trigger?.bad){warn.push(`Row ${i+1}: trigger "${trigger.text}" has no "="`);trigger=null}}
-    const id=map.id!=null&&String(r[map.id]??'').trim()?String(r[map.id]).trim():(to?`${from} → ${to}`:from);
-    out.push({id,from,to,conds,trigger,row:i+1})}
-  return {logics:out,warn}}
-/* ---------- time ---------- */
 function timeKey(v,dayFirst=true){
   if(typeof v==='number')return v<1?Math.round(v*864e5):Math.round((v-25569)*864e5);
   const s=String(v??'').trim();if(!s)return NaN;
@@ -248,34 +285,6 @@ function buildEvents(rows,map,dayFirst){
   // overlapping log files repeat the same rows: keep one of each (same time, relay, state, sequence number and image flag)
   {const seen=new Set();let w=0;for(const e of ev){const k=e.key+'|'+e.el+'|'+e.st+'|'+e.seq+'|'+e.img;if(seen.has(k))continue;seen.add(k);ev[w++]=e}ev.length=w}
   return {events:ev,badTimes:bad}}
-/* ---------- verification engine ---------- */
-function verify(logics,events,moveWords,clearWords=[]){
-  const MW=new Set(moveWords.map(norm).filter(Boolean)),CW=new Set(clearWords.map(norm).filter(Boolean));
-  const state=new Map(),byEl=new Map(),trig=new Map(),bySig=new Map(),known=new Set();
-  const add=(m,k,v)=>{if(!m.has(k))m.set(k,[]);m.get(k).push(v)};
-  logics.forEach((L,li)=>{Object.assign(L,{ok:L.conds.map(()=>false),unmet:L.conds.length,sets:0,met:0,clears:0,moves:0,viol:0});
-    L.conds.forEach((c,ci)=>add(byEl,c.el,[li,ci]));known.add(L.from);
-    if(L.trigger)add(trig,L.trigger.el,li);else add(bySig,L.from,li)});
-  const viol=[],moves=[];
-  const unmetList=L=>L.conds.filter((c,i)=>!L.ok[i]).map(c=>({c,was:state.has(c.el)?state.get(c.el):null}));
-  const check=(e,cands,how,type)=>{
-    const mv=type==='Movement',ok=cands.find(li=>logics[li].unmet===0);
-    if(ok!=null){const L=logics[ok];if(mv){L.moves++;moves.push({e,li:ok,ok:true})}else{L.clears++;L.sets++}return}
-    const best=cands.reduce((a,b)=>logics[b].unmet<logics[a].unmet?b:a);const L=logics[best];
-    if(mv){L.moves++;moves.push({e,li:best,ok:false})}else L.clears++;
-    L.viol++;
-    viol.push({type,time:e.time,key:e.key,row:e.row,signal:L.from,logic:L.id,to:L.to,how,others:cands.length-1,unmet:unmetList(L)})};
-  for(const e of events){
-    for(const li of trig.get(e.el)||[])if(logics[li].trigger.vals.has(e.st)!==logics[li].trigger.neg)check(e,[li],`${e.el} ${e.st}`,'Movement');
-    if(CW.has(e.st)&&state.get(e.el)!==e.st){const c=logics.map((L,i)=>L.from===e.el?i:-1).filter(i=>i>=0);if(c.length)check(e,c,`${e.el} ${e.st}`,'Signal cleared')}
-    if(MW.has(e.st)){const c=bySig.get(e.el);
-      if(c)check(e,c,`${e.el} ${e.st}`,'Movement');
-      else if(!known.has(e.el)&&!trig.has(e.el))viol.push({type:'No logic defined',time:e.time,key:e.key,row:e.row,signal:e.el,logic:'',to:'',how:`${e.el} ${e.st}`,others:0,unmet:[],nologic:true})}
-    if(state.get(e.el)===e.st)continue;state.set(e.el,e.st);
-    for(const [li,ci] of byEl.get(e.el)||[]){const L=logics[li],c=L.conds[ci];
-      const now=c.vals.has(e.st)!==c.neg;
-      if(now!==L.ok[ci]){L.ok[ci]=now;L.unmet+=now?-1:1;if(L.unmet===0)L.met++}}}
-  return {viol,moves}}
 // Excel's built-in colour palette (index 8 onward) and a rough colour class for a font colour index
 const PAL=(()=>{const h='000000FFFFFFFF000000FF000000FFFFFF00FF00FF00FFFF800000008000000080808000800080008080C0C0C0808080'+'9999FF993366FFFFCC CCFFFF660066FF80800066CC CCCCFF000080FF00FFFFFF0000FFFF800080800000008080 0000FF00CCFFCCFFFFCCFFCCFFFF99 99CCFFFF99CCCC99FFFFCC993366FF33CCCC99CC00FFCC00FF9900FF6600666699969696003366339966003300333300993300993366333399333333'.replace(/\s/g,'');const a=[];for(let i=0;i<8;i++)a.push(null);for(let k=0;k<56;k++){const x=h.slice(k*6,k*6+6);a.push([parseInt(x.slice(0,2),16),parseInt(x.slice(2,4),16),parseInt(x.slice(4,6),16)])}for(let i=0;i<8;i++)a[i]=a[8+i];return a})();
 function colOf(pal,icv){const c=pal[icv];if(!c)return '';const [r,g,b]=c;if(r>150&&g<110&&b<110)return 'red';if(g>=100&&g>r+40&&g>b+20)return 'green';return ''}
@@ -464,21 +473,21 @@ function verifyKavach(routes,events,opt){
     const ev=q.cands.map(li=>({li,u:unmet(routes[li])}));
     ev.sort((a,b)=>a.u.length-b.u.length||rsrUp(routes[b.li])-rsrUp(routes[a.li]));
     const best=ev[0],L=routes[best.li];L.clears++;L.pending=q.e.key;q.li=best.li;
-    const how=L.callon?`${L.clr} PickUp (calling-on off)`:`${L.clr} Drop (signal off)${aspect(L.sig)?', showing '+aspect(L.sig):''}`;
+    const how=L.callon?`${L.clr} PickUp (calling-on taken OFF)`:`${L.clr} Drop (signal taken OFF)${aspect(L.sig)?', showing '+aspect(L.sig):''}`;
     if(!best.u.length){L.timeline.push({key:q.e.key,time:q.e.time,ev:'Logic set',info:`${L.clr} ${L.callon?'PickUp':'Drop'}: every input correct`});L.sets++;(L.setLog||(L.setLog=[])).push(q.e.key);if(L.skipped.length)L.setsUnv++;return}
-    L.timeline.push({key:q.e.key,time:q.e.time,ev:'Signal off, logic NOT set',info:best.u.filter(u=>u.c.kind!=='route').map(u=>`${u.c.el} ${u.was==='DROP'?'Drop':u.was==='PICKUP'?'PickUp':u.was}`).join(', ')||'route relay down'});
-    L.viol++;viol.push({type:'Signal cleared',time:q.e.time,key:q.e.key,row:q.e.row,signal:L.entry,logic:`${L.entry} → ${L.exit}`,sno:L.sno,how,others:q.cands.length-1,vals:snap(L),unmet:[...best.u,...skippedTxt(L)],note:massN.get(q.e.key)>=4?`${massN.get(q.e.key)} signals went off in the same second: possibly a power, lamp or logger event rather than real route setting`:''})};
+    L.timeline.push({key:q.e.key,time:q.e.time,ev:'Signal taken OFF, route not set',info:best.u.filter(u=>u.c.kind!=='route').map(u=>`${u.c.el} ${u.was==='DROP'?'Drop':u.was==='PICKUP'?'PickUp':u.was}`).join(', ')||'route relay down'});
+    L.viol++;viol.push({type:'Signal OFF, route not set',time:q.e.time,key:q.e.key,row:q.e.row,signal:L.entry,logic:`${L.entry} → ${L.exit}`,sno:L.sno,how,others:q.cands.length-1,vals:snap(L),unmet:[...best.u,...skippedTxt(L)],note:massN.get(q.e.key)>=4?`${massN.get(q.e.key)} signals taken OFF in the same second: probable power supply, lamp or data logger event, not route setting`:''})};
   const trkN=new Map();for(const e of events){if(e.img)continue;if(byClr.has(e.el)&&byClr.get(e.el).some(li=>routes[li].offSt===e.st))massN.set(e.key,(massN.get(e.key)||0)+1);if(e.st==='DROP'&&byEntryTrk.has(e.el))trkN.set(e.key,(trkN.get(e.key)||0)+1)}
   const trackers=[];
   const finish=(tr,c,end)=>{trackers.splice(trackers.indexOf(tr),1);const L=routes[c.li],path=L.trk.join(' → '),e=tr.e;
-    const base={time:e.time,key:e.key,row:e.row,signal:L.entry,logic:`${L.entry} → ${L.exit}`,sno:L.sno,others:tr.cands.length-1,how:L.trk.length>1&&end?`Train ran ${path}, ${hms(e.time)} to ${hms(end.time)}`:`${e.el} Drop (train entered route)`};
-    if(!end){L.partial++;flick.push({...base,type:'Incomplete movement',how:`${e.el} Drop but the train did not reach ${L.trk.at(-1)}`,others:0,unmet:[],note:'Train stopped short of the exit signal.'});return}
+    const base={time:e.time,key:e.key,row:e.row,signal:L.entry,logic:`${L.entry} → ${L.exit}`,sno:L.sno,others:tr.cands.length-1,how:L.trk.length>1&&end?`Train ran ${path}, ${hms(e.time)} to ${hms(end.time)}`:`${e.el} Drop (movement entered route)`};
+    if(!end){L.partial++;flick.push({...base,type:'Incomplete run',how:`${e.el} Drop, movement did not reach ${L.trk.at(-1)}`,others:0,unmet:[],note:'Movement stopped short of the exit signal.'});return}
     L.moves++;
     if(!L.clr){L.movesUnv++;flick.push({...base,type:'Not verified',unmet:[{c:{text:`${L.callon?'Calling-on':'Signal'} ${L.entry} relay`},was:'not in log'},...skippedTxt(L)],note:'Signal has no relay in the log.'});return}
-    if(!c.ok&&c.dir==='unknown'){L.movesUnv++;flick.push({...base,type:'Not verified',vals:c.vals,unmet:[{c:{text:`Signal ${L.entry} cleared for this route`,el:L.clr,need:L.offSt,sig:true},was:'not cleared'},...c.u,...skippedTxt(L)],note:'One-track route, train direction unknown.'});return}
-    if(c.ok){if(L.skipped.length){L.movesUnv++;flick.push({...base,type:'Not fully verified',unmet:skippedTxt(L),note:'Route was set; these conditions are not in the log.'})}return}
-    L.viol++;L.timeline.push({key:e.key,time:e.time,ev:'Train moved, logic NOT set',info:base.how});
-    viol.push({...base,type:'Movement',vals:c.vals,unmet:[{c:{text:`${L.callon?'Calling-on':'Signal'} ${L.entry} cleared for this route`,el:L.clr,need:L.offSt,sig:true},was:'not cleared'},...c.u,...skippedTxt(L)],
+    if(!c.ok&&c.dir==='unknown'){L.movesUnv++;flick.push({...base,type:'Not verified',vals:c.vals,unmet:[{c:{text:`Signal ${L.entry} OFF for this route`,el:L.clr,need:L.offSt,sig:true},was:'not OFF'},...c.u,...skippedTxt(L)],note:'Single track circuit route: direction of movement unknown.'});return}
+    if(c.ok){if(L.skipped.length){L.movesUnv++;flick.push({...base,type:'Partly verified',unmet:skippedTxt(L),note:'Route was set; these conditions are not in the log.'})}return}
+    L.viol++;L.timeline.push({key:e.key,time:e.time,ev:'SOC: movement, route not set',info:base.how});
+    viol.push({...base,type:!L.rsr||c.u.some(u=>u.c.kind==='route')?'SOC':'Movement at signal ON',vals:c.vals,unmet:[{c:{text:`${L.callon?'Calling-on':'Signal'} ${L.entry} OFF for this route`,el:L.clr,need:L.offSt,sig:true},was:'not OFF'},...c.u,...skippedTxt(L)],
       note:(c.alsoNV&&c.alsoNV.length?`It may instead have been a move on ${c.alsoNV.join(', ')}, whose signal is not in the log. `:'')+(e.key-events[0].key<300000?'Within the first 5 minutes of the log, so earlier signal clearing may not be in the file.':(trkN.get(e.key)>=2?`${trkN.get(e.key)} routes' first tracks dropped in the same second: check for a power or logger event.`:''))})};
   // a track further along the route moves the train on (a skipped track is tolerated); reaching the last track before the exit signal completes it
   // when several routes fit: a route that was set wins, then the closest route whose signal is in the log; a route whose signal is not in the log is only mentioned
@@ -499,7 +508,7 @@ function verifyKavach(routes,events,opt){
         if(!inUse&&cands.length){
           for(const li of cands){const L=routes[li];if(L.pending!=null&&!off(L)&&L.redAt!=null&&e.key-L.redAt>pendMax)L.pending=null}
           const same=cands.flatMap(li=>routes[li].trk.slice(1).filter(t=>events.slice(Math.max(0,i-60),i+60).some(x=>x!==e&&x.key===e.key&&x.el===t&&x.st==="DROP")));
-          if(same.length){const L=routes[cands[0]];flick.push({type:'Track failure?',time:e.time,key:e.key,row:e.row,signal:L.entry,logic:`${L.entry} → ${L.exit}`,sno:L.sno,how:`${e.el} Drop together with ${[...new Set(same)].join(', ')}`,others:0,unmet:[],note:'Several tracks dropped in the same second.'})}
+          if(same.length){const L=routes[cands[0]];flick.push({type:'Suspected track failure',time:e.time,key:e.key,row:e.row,signal:L.entry,logic:`${L.entry} → ${L.exit}`,sno:L.sno,how:`${e.el} Drop together with ${[...new Set(same)].join(', ')}`,others:0,unmet:[],note:'Several tracks dropped in the same second.'})}
           else{ // start following the train from the entry signal towards the exit signal
             const tr={e,i,cands:cands.map(li=>{const L=routes[li],o=off(L),ok=!!L.clr&&(L.pending!=null||o);
               let dir='seq';if(L.trk.length===1){const b=(berth.get(sigKey(L.entry))||[]).filter(t=>t!==e.el);dir=!b.length?'unknown':b.some(t=>state.get(t)==='DROP'||(lastUp.get(t)!=null&&e.key-lastUp.get(t)<=120000))?'ok':'wrong'}
@@ -534,7 +543,7 @@ function verifyKavach(routes,events,opt){
     const prevSet=(L.setLog||[]).filter(k=>k<v.key).pop(),nextSet=(L.setLog||[]).find(k=>k>v.key);
     v.lastSet=prevSet!=null?fmtTime(prevSet):null;v.setAgain=nextSet!=null?fmtTime(nextSet):null;
     let gap=0,inputs=0;
-    for(const u of v.unmet){const c=u.c;if(!c.el||u.was==='not in log'||u.was==='not cleared')continue;
+    for(const u of v.unmet){const c=u.c;if(!c.el||u.was==='not in log'||u.was==='not OFF')continue;
       if(c.kind==='route'){u.secondary=true;continue}
       inputs++;const h=hist.get(c.el)||[];let since=null,back=null,rep=null;
       for(const x of h){if(x.key<=v.key){since=x.st!==c.need?(since??x.key):null;continue}if(x.st===c.need)back=x.key;else rep=x.key;break}
@@ -550,14 +559,14 @@ function verifyKavach(routes,events,opt){
     // when the logic stopped being set: the route relay drop after the last set, else the first input that went wrong
     const down=(L.downLog||[]).filter(k=>k<=v.key&&(prevSet==null||k>=prevSet)).pop(),wrong=v.unmet.filter(u=>!u.secondary&&u.sinceK!=null).map(u=>u.sinceK);
     const ns=down??(wrong.length?Math.min(...wrong):null);v.notSet=ns!=null?fmtTime(ns):null;
-    if(inputs&&gap===inputs){v.type='Relay log gap';for(const t of L.timeline)if(t.key===v.key&&/NOT set/.test(t.ev)){t.ev=t.ev.replace('logic NOT set','relay log gap (not a fault)');t.info+=' — a change of this relay is missing from the log'}v.note=(v.note?v.note+' ':'')+'A relay change is missing from the log.';L.viol--;gaps.push(v)}}
+    if(inputs&&gap===inputs){v.type='Logger gap';for(const t of L.timeline)if(t.key===v.key&&/not set/.test(t.ev)){t.ev=t.ev.replace('route not set','data logger gap (not a fault)');t.info+=' — a change of this relay is missing from the log'}v.note=(v.note?v.note+' ':'')+'A relay change is missing from the log.';L.viol--;gaps.push(v)}}
   for(const g of gaps){viol.splice(viol.indexOf(g),1);flick.push(g)}
   // other rows: use the route relay (…RSR) to tell whether the route was set at the time
   // when each wrong relay last changed to the wrong state, and when it came back: for every row and its true values
   {const tim=(el,need,key)=>{const h=hist.get(el)||[];let since=null,back=null;for(const x of h){if(x.key<=key){since=x.st!==need?(since??x.key):null;continue}if(x.st===need){back=x.key;break}}return {since:since!=null?fmt(since):null,back:back!=null?fmt(back):null}};
     for(const v of [...viol,...flick]){for(const u of v.unmet||[]){const c=u.c;if(!c.el||u.since!==undefined||u.was==='not in log'||String(u.was||'').startsWith('only'))continue;const t=tim(c.el,c.need,v.key);u.since=t.since;u.back=t.back}
       for(const x of v.vals||[])if(!x.ok){const t=tim(x.el,x.need,v.key);x.since=t.since;x.back=t.back}}}
-  for(const v of flick){if(v.lastSet!==undefined||v.type==='Track failure?')continue;const L=routes.find(x=>`${x.entry} → ${x.exit}`===v.logic&&x.sno===v.sno);const rsr=L&&L.conds.find(c=>c.kind==='route')?.el;if(!rsr)continue;
+  for(const v of flick){if(v.lastSet!==undefined||v.type==='Suspected track failure')continue;const L=routes.find(x=>`${x.entry} → ${x.exit}`===v.logic&&x.sno===v.sno);const rsr=L&&L.conds.find(c=>c.kind==='route')?.el;if(!rsr)continue;
     const h=hist.get(rsr)||[];let lastUp=null,lastDn=null,next=null;for(const x of h){if(x.key<=v.key){if(x.st==='PICKUP')lastUp=x.key;else lastDn=x.key;continue}if(x.st==='PICKUP'){next=x.key;break}}
     const up=lastUp!=null&&(lastDn==null||lastUp>lastDn);v.rsr=rsr;if(up)v.rsrUp=fmtTime(lastUp);else{v.rsrDn=lastDn!=null?fmtTime(lastDn):null;v.rsrNext=next!=null?fmtTime(next):null}}
   for(const v of flick)for(const u of v.unmet||[])if(u.c.kind==='route')u.secondary=true;
@@ -568,7 +577,7 @@ function verifyKavach(routes,events,opt){
   const sigAsp=new Map();for(const L of routes){const sg=L.sig;if(!sigAsp.has(sg))sigAsp.set(sg,{name:L.entry,set:new Set()});for(const a of L.aspects||[]){const t=String(a[0]||'');for(const [re,suf,lab] of ASP)if(re.test(t)){sigAsp.get(sg).set.add(suf+'|'+lab);if(suf==='HHECR'||suf==='HECR')break}}}
   for(const [sg,{name,set}] of sigAsp){if(/^C\d/.test(name))continue;const red=res.find(naming.red,{s:sg});
     if(!red&&!/^C\d/.test(name))push('Signal aspects',name,sg+'RECR','signal not in the log');
-    else if(red&&!(ops.get(red)?.dn))push('Signal aspects',`${name} (off / cleared)`,red,'red relay never dropped: signal never cleared');
+    else if(red&&!(ops.get(red)?.dn))push('Signal aspects',`${name} (OFF)`,red,'red relay never dropped: signal never taken OFF');
     for(const x of set){const [suf,lab]=x.split('|'),rel=sg+suf,o=ops.get(rel);if(!o)push('Signal aspects',`${name} ${lab}`,rel,'not in the log: aspect never shown');else if(!o.up)push('Signal aspects',`${name} ${lab}`,rel,'never picked up: aspect never shown')}}
   const pts=new Set();for(const L of routes)for(const p of [...L.pn,...L.pr])pts.add(p);
   for(const p of pts){const n=res.find(naming.pointN,{p:norm(p).replace(/\s+/g,'')}),r=res.find(naming.pointR,{p:norm(p).replace(/\s+/g,'')}),on=n&&ops.get(n),or=r&&ops.get(r);
@@ -672,16 +681,15 @@ document.addEventListener('change',e=>{const t=e.target;
     if(t.dataset.r==='cond')T.map.cond=[...document.querySelectorAll(`[data-k=${t.dataset.k}][data-r=cond]:checked`)].map(x=>+x.value);
     else T.map[t.dataset.r]=t.value===''?null:+t.value;run()}
   else if(t.id==='s-logic'||t.id==='s-events')pickSheet(t.id.slice(2),+t.value);
-  else if(['mw','cw','df','settle','pend','pbk'].includes(t.id))run();
+  else if(['df','settle','pend','pbk'].includes(t.id))run();
   else if(t.id.startsWith('nm-')){try{localStorage.setItem('svNaming',JSON.stringify(getNaming()))}catch(e){}if(GAS)google.script.run.saveNaming(getNaming());run()}});
 async function load(kind,files){
   files=[...files];
-  if(kind==='logic'){$('#st-logic').textContent=`Reading ${files.map(f=>f.name).join(', ')}…`;let generic=null;const errs=[];
+  if(kind==='logic'){$('#st-logic').textContent=`Reading ${files.map(f=>f.name).join(', ')}…`;const errs=[],ixl=[];
     for(const f of files){try{const sh=await readFile(f),ct=findControlTable(sh);
         if(ct){const routes=parseControlTable(sh[ct.si].rows,ct.h,sh[ct.si].cur);addToc({name:f.name,routes:routes.map(r=>({...r})),colsMissing:routes.colsMissing||[],sheet:sh[ct.si].name},true)}
-        else generic={f,sh}}catch(err){errs.push(f.name+': '+err.message)}}
-    if(generic&&files.length===1){S.tocs=[];setTable('logic',generic.f.name,generic.sh);return}
-    drawTocs(errs);pickStation();return}
+        else if(/IXL/i.test(f.name))ixl.push(f)}catch(err){if(/IXL/i.test(f.name))ixl.push(f)}} // other files are not TOCs: skipped quietly
+    drawTocs(errs);pickStation();if(ixl.length)load('events',ixl);return}
   $('#st-'+kind).textContent=`Reading ${files.map(f=>f.name).join(', ')}…`;
   try{
     if(files.length===1){setTable(kind,files[0].name,await readFile(files[0]));return}
@@ -725,8 +733,16 @@ function evAll(){const E=S.events;if(!E)return null;const df=$('#df').value,mk=J
   const cnt=new Map();for(const e of b.events)cnt.set(e.stn,(cnt.get(e.stn)||0)+1);
   return E._c={mk,...b,cnt}}
 function evStations(){const c=evAll();return c?new Set(c.cnt.keys()):new Set()}
-function savedTocs(){try{return JSON.parse(localStorage.getItem('svTocs')||'{}')}catch(e){return {}}}
-function storeTocs(o){try{localStorage.setItem('svTocs',JSON.stringify(o))}catch(e){}}
+// Saved TOC library: kept in memory, and stored in browser storage (localStorage, plus IndexedDB which holds much more).
+// If storage is blocked or full the TOCs still stay in use for this visit.
+let LIB=null,SECS=null,storeOk=true;
+const idb=(()=>{let d=null;const open=()=>d||(d=new Promise((ok,no)=>{try{const r=indexedDB.open('signal-verifier',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}));
+  return {get:k=>open().then(db=>new Promise(ok=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})).catch(()=>null),
+          put:(k,v)=>open().then(db=>new Promise(ok=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>ok(true);t.onerror=()=>ok(false)})).catch(()=>false)}})();
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}}
+function lsSet(k,o){try{localStorage.setItem(k,JSON.stringify(o));return true}catch(e){return false}}
+function savedTocs(){if(!LIB)LIB=lsGet('svTocs');return LIB}
+function storeTocs(o){LIB=o;const ok=lsSet('svTocs',o);idb.put('svTocs',JSON.stringify(o)).then(x=>{storeOk=ok||x||!!CL});if(typeof cloudSync==='function')cloudSync()}
 function addToc(t,save){t.station=stnFromName(t.name,evStations());S.tocs=S.tocs.filter(x=>x.name!==t.name);S.tocs.push(t);
   if(save){const o=savedTocs();o[t.name]=t;storeTocs(o);if(GAS)google.script.run.saveToc(t.name,JSON.stringify(t))}}
 // TOC library: every TOC loaded is saved; saved TOCs are used automatically for the stations found in the IXL log
@@ -738,15 +754,30 @@ function drawTocs(errs){const sv=savedTocs(),inUse=new Set(S.tocs.map(t=>t.name)
     (errs&&errs.length?`<span class="err" style="display:block">${errs.map(esc).join('<br>')}</span>`:'')}
 function useSaved(t){t=JSON.parse(JSON.stringify(t));t.routes.colsMissing=t.colsMissing||[];addToc(t,false)}
 // IXL loaded: bring in the saved TOC of each station in the log that has none yet
-function autoTocs(){const evs=evStations();if(!evs.size)return;const sv=savedTocs();
+function autoTocs(){const evs=evStations();if(!evs.size)return;const sec=typeof activeSec==='function'?activeSec():'';if(sec){applySec();setTimeout(drawSecs,0)}const sv=savedTocs();
   for(const st of evs){if(S.tocs.some(t=>stnFromName(t.name,evs)===st))continue;const n=Object.keys(sv).find(n=>stnFromName(n,evs)===st);if(n)useSaved(sv[n])}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-toggle],[data-delto]');if(!b)return;const sv=savedTocs();
   if(b.dataset.toggle){const n=b.dataset.toggle;if(S.tocs.some(t=>t.name===n))S.tocs=S.tocs.filter(t=>t.name!==n);else if(sv[n])useSaved(sv[n])}
-  else{const n=b.dataset.delto;delete sv[n];storeTocs(sv);if(GAS)google.script.run.deleteToc(n);S.tocs=S.tocs.filter(t=>t.name!==n)}
+  else{const n=b.dataset.delto;delete sv[n];storeTocs(sv);cloudDel(n);if(GAS)google.script.run.deleteToc(n);S.tocs=S.tocs.filter(t=>t.name!==n)}
   drawTocs();pickStation()});
+// TOC for a station whose code is not in the TOC file name: the TOC whose track circuits appear in that station's relay names
+const TRK=new WeakMap(),tocTrk=t=>TRK.get(t)||(TRK.set(t,[...new Set(t.routes.flatMap(r=>[...r.tracks,...r.overlap]).flatMap(x=>String(x).toUpperCase().split(/[^A-Z0-9_\/]+/)).filter(x=>x.length>=3&&/\d/.test(x)&&/[A-Z]/.test(x)&&!/^LC/.test(x)))]),TRK.get(t));
+let cmKey='',cmMap={};
+function contentMatch(evs){const c=evAll();if(!c||!evs.size)return {};const sv=savedTocs(),lib=[...new Map([...Object.values(sv),...S.tocs].map(t=>[t.name,t])).values()];
+  const k=c.mk+'|'+lib.map(t=>t.name).sort().join('|');if(k===cmKey)return cmMap;
+  const named=new Set(lib.map(t=>stnFromName(t.name,evs)).filter(x=>evs.has(x))),rel=new Map();
+  for(const e of c.events){if(named.has(e.stn))continue;if(!rel.has(e.stn))rel.set(e.stn,new Set());rel.get(e.stn).add(String(e.el).toUpperCase())}
+  const out={},used=new Set();
+  for(const [st,set] of rel){const names=[...set];let best=null,bs=0;
+    for(const t of lib){if(evs.has(stnFromName(t.name,evs))||used.has(t.name))continue;const tk=tocTrk(t);if(tk.length<3)continue;
+      const hit=tk.filter(x=>names.some(n=>n.includes(x))).length,sc=hit/tk.length;if(hit>=3&&sc>=0.4&&sc>bs){bs=sc;best=t}}
+    if(best){out[best.name]=st;used.add(best.name)}}
+  cmKey=k;cmMap=out;return out}
 function pickStation(want){
   if(S.logic&&S.logic.sheets){run();return} // the user's own logic sheet, not a TOC
-  const evs=evStations();for(const t of S.tocs)t.station=stnFromName(t.name,evs);
+  const evs=evStations(),cm=contentMatch(evs),sv=savedTocs();
+  for(const [n,st] of Object.entries(cm))if(!S.tocs.some(t=>t.name===n)&&!S.tocs.some(t=>stnFromName(t.name,evs)===st||cm[t.name]===st)&&sv[n])useSaved(sv[n]);
+  for(const t of S.tocs)t.station=evs.has(stnFromName(t.name,evs))?stnFromName(t.name,evs):cm[t.name]||stnFromName(t.name,evs);
   const list=[...new Set([...S.tocs.map(t=>t.station),...evs])];
   if(!list.length){drawStations();S.logic=null;run();return}
   S.stn=want||(list.includes(S.stn)?S.stn:null)||S.tocs.map(t=>t.station).find(x=>evs.has(x))||[...evs][0]||S.tocs[0].station;
@@ -763,13 +794,101 @@ function drawStations(list,evs){const box=$('#stations');if(!list||list.length<2
   box.innerHTML=`<span class="note">Station:</span>${list.map(x=>{const t=S.tocs.find(y=>y.station===x),n=c?.cnt.get(x)||0;return `<button type="button" class="stn${x===S.stn?' on':''}" data-stn="${esc(x)}"><b>${esc(x)}</b> <span class="note">${t?t.routes.length+' routes':'no TOC'} · ${n?n.toLocaleString()+' events':'no log'}</span></button>`}).join('')}`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-stn]');if(b)pickStation(b.dataset.stn)});
 if(GAS)google.script.run.withSuccessHandler(list=>{if(!Array.isArray(list)||!list.length)return;const o=savedTocs();for(const x of list){try{o[x.name]=JSON.parse(x.json)}catch(e){}}storeTocs(o);if(S.events){autoTocs();drawTocs();pickStation()}else drawTocs()}).loadTocs();
-drawTocs();
+drawTocs();setTimeout(drawSecs,0);
 // ---- relays typed in by hand, kept per TOC (browser storage, and the "Manual relays" sheet inside Google Sheets)
 const MAN={};const tocKey=()=>S.logic?String(S.logic.name).replace(/\.[^.]+$/,''):'';
 function getManual(){const k=tocKey();if(!k)return {};if(!(k in MAN)){try{MAN[k]=JSON.parse(localStorage.getItem('svManual:'+k)||'{}')}catch(e){MAN[k]={}}
     if(GAS)google.script.run.withSuccessHandler(m=>{if(m&&typeof m==='object'&&Object.keys(m).length){MAN[k]={...MAN[k],...m};run()}}).loadManual(k)}
   return MAN[k]}
 function putManual(m){const k=tocKey();MAN[k]=m;try{localStorage.setItem('svManual:'+k,JSON.stringify(m))}catch(e){}if(GAS)google.script.run.saveManual(k,m)}
+// ---- TOC sections: a named group of saved TOCs (for example one Kavach section); the chosen section's TOCs are used for the IXL logs
+// Inside the Claude artifact the browser storage may not last between visits, so TOCs and sections are also kept
+// in the viewer's own private store (data/users/<id>), which only they can read.
+let CL=null,clQ=Promise.resolve();
+const clId=n=>{let h=5381;for(const ch of n)h=(h*33+ch.charCodeAt(0))>>>0;return 'toc-'+n.replace(/[^A-Za-z0-9_.~-]+/g,'_').replace(/^\.+/,'').slice(0,80)+'-'+h.toString(36)};
+function cloudSync(){if(!CL)return;clQ=clQ.then(async()=>{const L=savedTocs();
+  for(const [n,t] of Object.entries(L)){if(CL.have.has(n))continue;const json=JSON.stringify(t);if(json.length>250000)continue;
+    try{await CL.col.doc(clId(n)).set({kind:'toc',name:n,json});CL.have.add(n)}catch(e){}}
+  const sj=JSON.stringify(getSecs());if(sj!==CL.secs){try{await CL.col.doc('sections').set({kind:'secs',json:sj,cur:curSec()});CL.secs=sj}catch(e){}}}).catch(()=>{})}
+function cloudDel(n){if(!CL||!CL.have.has(n))return;CL.have.delete(n);clQ=clQ.then(()=>CL.col.doc(clId(n)).delete()).catch(()=>{})}
+(async()=>{if(!window.claude?.use)return;const [db,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);if(!db||!u)return;
+  const id=await u.id();if(!id)return;const col=db.collection('data/users/'+id),snap=await col.get();CL={col,have:new Set(),secs:''};let ch=false;
+  const L=savedTocs(),G=getSecs();
+  for(const d of snap.docs){const x=d.data()||{};try{
+    if(x.kind==='toc'){CL.have.add(x.name);if(!L[x.name]){L[x.name]=JSON.parse(x.json);ch=true}}
+    else if(x.kind==='secs'){CL.secs=x.json;const o=JSON.parse(x.json);for(const k in o)if(!G[k]){G[k]=o[k];ch=true}if(x.cur&&!curSec()){SEC=x.cur;ch=true}}}catch(e){}}
+  if(ch){lsSet('svTocs',L);lsSet('svTocSecs',G);if(S.events)autoTocs();drawTocs();drawSecs();if(S.events)pickStation()}
+  cloudSync()})().catch(()=>{});
+function getSecs(){if(!SECS)SECS=lsGet('svTocSecs');return SECS}
+function putSecs(o){SECS=o;lsSet('svTocSecs',o);idb.put('svTocSecs',JSON.stringify(o));cloudSync()}
+let SEC=null;const curSec=()=>{if(SEC==null){try{SEC=localStorage.getItem('svTocSec')||''}catch(e){SEC=''}}return SEC};
+function setSec(n){SEC=n;try{localStorage.setItem('svTocSec',n)}catch(e){}idb.put('svTocSec',n)}
+// what browser storage lost (or never got) is brought back from IndexedDB
+Promise.all([idb.get('svTocs'),idb.get('svTocSecs'),idb.get('svTocSec')]).then(([a,b,c])=>{let ch=false;
+  try{const o=a?JSON.parse(a):{},L=savedTocs();for(const k in o)if(!L[k]){L[k]=o[k];ch=true}}catch(e){}
+  try{const o=b?JSON.parse(b):{},G=getSecs();for(const k in o)if(!G[k]){G[k]=o[k];ch=true}}catch(e){}
+  if(c&&!curSec()){SEC=c;ch=true}
+  if(ch){if(S.events)autoTocs();drawTocs();drawSecs();if(S.events)pickStation()}});
+// "auto": a section whose name is in the IXL file names, else the section covering most stations of the log
+function activeSec(){const c=curSec(),secs=getSecs();if(c&&c!=='*auto'&&secs[c])return c;if(c!=='*auto'||!S.events)return '';
+  const fn=String(S.events.name||'').toUpperCase().replace(/[^A-Z0-9]/g,''),evs=evStations(),sv=savedTocs();
+  const byName=Object.keys(secs).filter(n=>{const k=n.toUpperCase().replace(/[^A-Z0-9]/g,'');return k&&fn.includes(k)}).sort((a,b)=>b.length-a.length)[0];if(byName)return byName;
+  let best='',bn=0;for(const [n,list] of Object.entries(secs)){const k=list.filter(t=>sv[t]&&evs.has(stnFromName(t,evs))).length;if(k>bn){bn=k;best=n}}return best}
+function drawSecs(){const box=$('#secs');if(!box)return;const secs=getSecs(),c=curSec(),act=activeSec(),names=Object.keys(secs).sort();
+  box.innerHTML=`<label class="note" for="sec-pick">Section</label><select id="sec-pick" aria-label="TOC section"><option value="">All saved TOCs</option><option value="*auto"${c==='*auto'?' selected':''}>Auto (by IXL file name or stations)${c==='*auto'&&act?': '+esc(act):''}</option>${names.map(n=>`<option value="${esc(n)}"${c===n?' selected':''}>${esc(n)} (${secs[n].length} TOCs)</option>`).join('')}</select>
+   <input type="text" id="sec-name" placeholder="New section name" aria-label="New section name" style="width:11em"><button type="button" id="sec-save" title="Save the TOCs now in use as a section">Save TOCs in use as section</button>${c&&c!=='*auto'?`<button type="button" id="sec-del" class="lk">Delete section</button>`:''}<span id="sec-st" class="note"></span>${(()=>{const sv=savedTocs(),m=act&&secs[act]?secs[act].filter(t=>!sv[t]&&!S.tocs.some(x=>x.name===t)):[];return m.length?`<span class="err" style="display:block">Section "${esc(act)}" needs these TOCs, which are not saved here. Add them again: ${m.map(esc).join(', ')}</span>`:''})()}${storeOk?'':'<span class="err" style="display:block">This browser did not let the TOCs be saved. They are used until the page is closed.</span>'}`}
+// TOCs of the section in use replace the ones in use
+// The section's TOC wins for its stations; TOCs of other stations are kept, and a section TOC that is
+// not in this browser any more never removes the TOC in use.
+function applySec(){const n=activeSec(),secs=getSecs(),sv=savedTocs();if(!n||!secs[n])return;const evs=evStations(),have=new Set(S.tocs.map(t=>t.name)),miss=[];
+  const use=secs[n].filter(t=>{if(have.has(t)||sv[t])return true;miss.push(t);return false});
+  for(const t of use)if(!have.has(t))useSaved(sv[t]);
+  const mine=new Set(use),stOf=t=>stnFromName(t.name||t,evs),secSt=new Set(use.map(stOf));
+  S.tocs=S.tocs.filter(t=>mine.has(t.name)||!secSt.has(stOf(t)));
+}
+document.addEventListener('change',e=>{if(e.target.id!=='sec-pick')return;setSec(e.target.value);if(!e.target.value){/* all saved TOCs: keep what is in use, add saved ones for the log */if(S.events)autoTocs()}else{applySec();if(S.events)autoTocs()}drawSecs();drawTocs();pickStation()});
+document.addEventListener('click',e=>{const id=e.target.id;
+  if(id==='sec-save'){const n=$('#sec-name').value.trim(),st=$('#sec-st');if(!n){st.textContent='Type a name first.';return}if(!S.tocs.length){st.textContent='No TOCs in use to save.';return}
+    const o=savedTocs();for(const t of S.tocs)if(!o[t.name])o[t.name]=t;storeTocs(o);const secs=getSecs();secs[n]=S.tocs.map(t=>t.name);putSecs(secs);setSec(n);drawSecs();$('#sec-st').textContent=`Saved "${n}" with ${secs[n].length} TOCs.`}
+  if(id==='sec-del'){const c=curSec(),secs=getSecs();delete secs[c];putSecs(secs);setSec('');drawSecs()}});
+// ---- Save all: one Excel file per station; each results section on screen is one sheet
+const SXN=[['prob','Problems'],['co','Calling-on'],['why','Why not set'],['rt','Each route'],['bl','Blank signals & points'],['nf','Relays not found'],['idle','Relays not operated'],['day','Each day']];
+async function saveBlob(name,blob){if(dl){try{await dl.save({filename:name,data:blob});return true}catch(e){return e&&e.code==='declined'?false:null}}
+  try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return true}catch(e){return null}}
+const cellV=t=>{t=t.replace(/[ \t]+\n/g,'\n').replace(/\n{2,}/g,'\n').trim();return /^-?\d+(\.\d+)?$/.test(t)&&t.length<15?+t:t};
+function cellOf(td){const ins=[...td.querySelectorAll('input,select,textarea')],dsp=ins.map(i=>i.style.display);ins.forEach(i=>i.style.display='none');let t=td.innerText||'';ins.forEach((i,k)=>i.style.display=dsp[k]);
+  for(const i of ins){if(i.tagName==='BUTTON')continue;const v=i.tagName==='SELECT'?(i.value?i.selectedOptions[0]?.textContent||'':''):i.value;if(v)t+=(t?' ':'')+v}return cellV(t)}
+function sectionRows(sx){const out=[],gap=()=>{if(out.length&&out.at(-1).length)out.push([])};
+  for(const el of sx.querySelectorAll('h3,h4,table,.bars>div,p')){if(el.tagName!=='TABLE'&&el.closest('table,h3,h4,.pills'))continue;if(el.tagName==='TABLE'&&el.parentElement.closest('table'))continue;
+    if(el.tagName==='H3'||el.tagName==='H4'){gap();out.push([{h:el.innerText.replace(/\s+/g,' ').trim()}]);continue}
+    if(el.tagName==='P'){const t=el.innerText.trim();if(t)out.push([t]);continue}
+    if(el.parentElement.classList.contains('bars')){const k=el.querySelector('span'),v=el.querySelector('b');out.push([k?k.innerText.trim():'',v?v.innerText.trim():'']);continue}
+    const hs=[...el.querySelectorAll(':scope>thead th')].map(x=>({b:x.innerText.replace(/\s+/g,' ').trim()}));if(hs.length)out.push(hs);
+    for(const tr of el.querySelectorAll(':scope>tbody>tr')){if(tr.offsetParent===null&&tr.getClientRects().length===0)continue;out.push([...tr.children].map(cellOf))}
+    out.push([])}
+  while(out.length&&!out.at(-1).length)out.pop();return out}
+function stationBook(st){const res=$('#results'),sheets=[];
+  if(res.classList.contains('hidden'))return [['Summary',[[{h:'Station '+st}],[$('#warn').innerText.trim()||'Nothing to check for this station.']]]];
+  const sum=[[{h:'Station '+st}],['TOC',S.logic?.name||''],['IXL files',S.events?.name||''],['Saved',new Date().toLocaleString()],[]];
+  const h=res.querySelector('h2.finding');if(h)sum.push([{h:h.innerText.trim()}],[]);
+  for(const f of res.querySelectorAll('.figs .fig'))sum.push([(t=>t.charAt(0).toUpperCase()+t.slice(1))(f.querySelector('span')?.innerText.trim()||''),cellV((f.querySelector('b')?.innerText||'').replace(/,/g,''))]);
+  const sp=res.querySelector('.figs+p.note');if(sp)sum.push(['Log time span',sp.innerText.trim()]);
+  const pills=res.querySelectorAll('.pills .pill');if(pills.length){sum.push([],[{b:'Problem type'},{b:'Count'}]);for(const p of pills){const n=p.querySelector('b');sum.push([p.innerText.replace(n?.innerText||'','').trim(),cellV((n?.innerText||'').replace(/,/g,''))])}}
+  sheets.push(['Summary',sum]);
+  for(const [k,label] of SXN){const sx=res.querySelector(`.sx[data-sx="${k}"]`);if(!sx)continue;
+    const wasH=sx.hidden,closed=[...sx.querySelectorAll('details:not([open])')];sx.hidden=false;closed.forEach(d=>d.open=true);
+    const rows=sectionRows(sx);sx.hidden=wasH;closed.forEach(d=>d.open=false);
+    if(rows.length)sheets.push([label.replace(/[\\\/?*\[\]:]/g,' ').slice(0,31),[[{h:label+' · Station '+st}],[],...rows]])}
+  return sheets}
+async function saveAll(){if(!window.svXlsx)return;const st0=S.stn,evs=evStations(),say=t=>{const e=$('#all-st');if(e)e.textContent=t};
+  const list=[...new Set([...S.tocs.map(t=>t.station),...evs])].filter(x=>!evs.size||evs.has(x));if(!list.length)return;
+  const day=new Date().toISOString().slice(0,10),done=[],skip=[];
+  for(let i=0;i<list.length;i++){const st=list[i];say(`Station ${st} (${i+1} of ${list.length})…`);await new Promise(r=>setTimeout(r,0));
+    pickStation(st);const blob=window.svXlsx(stationBook(st));
+    const ok=await saveBlob(`signal-verifier-${String(st).replace(/[^\w-]+/g,'_')}-${day}.xlsx`,blob);(ok?done:skip).push(st);
+    if(!dl)await new Promise(r=>setTimeout(r,400))}
+  if(S.stn!==st0)pickStation(st0);say(`Saved ${done.length} Excel file${done.length===1?'':'s'}${done.length?': '+done.join(', '):''}.${skip.length?' Not saved: '+skip.join(', ')+'.':''}`)}
+document.addEventListener('click',e=>{if(e.target.id==='b-all')saveAll()});
 function run(){
   const out=$('#results'),warn=$('#warn');warn.innerHTML='';
   if(!S.logic||!S.events){out.classList.add('hidden');return}
@@ -783,55 +902,17 @@ function run(){
     if(badTimes)warn.innerHTML=`<div class="err">${badTimes} event rows have a time that could not be read; they were kept in file order.</div>`;
     const gaps=[];{let pk=null,pt='';for(const e of events){if(e.img||isNaN(e.key))continue;if(pk!=null&&e.key-pk>20*60000)gaps.push({a:pk,b:e.key,at:pt,bt:e.time});pk=e.key;pt=e.time}}
     last={routes,events,r,gaps};renderKavach(last);out.classList.remove('hidden');return}
-  const {logics,warn:w}=buildLogics(S.logic.sheets[S.logic.si].rows,lm);
-  const words=id=>$(id).value.split(/[,;]/).map(s=>s.trim()).filter(Boolean);
-  const r=verify(logics,events,words('#mw'),words('#cw'));
-  const notes=[...w];if(badTimes)notes.push(`${badTimes} event rows have a time that could not be read; they were kept in file order.`);
-  if(!r.moves.length)notes.push('No movements were found. Check the movement states above match the words used in your event data.');
-  if(notes.length)warn.innerHTML=`<div class="err">${notes.slice(0,8).map(esc).join('<br>')}${notes.length>8?`<br>…and ${notes.length-8} more`:''}</div>`;
-  last={logics,events,r};render(last);out.classList.remove('hidden')}
-function unmetHTML(v){if(v.nologic)return 'No logic in the sheet starts at this signal';
-  return `<ul class="un">${v.unmet.map(u=>`<li>${esc(u.c.text)} <span class="note">was</span> <em>${u.was==null?'unknown':esc(u.was)}</em></li>`).join('')}</ul>`}
-function render({logics,events,r}){
-  const V=r.viol,mv=r.moves.length,bad=V.filter(v=>v.type!=='Signal cleared').length,sets=logics.reduce((a,L)=>a+L.sets,0);
-  const freq={};for(const v of V)for(const u of v.unmet){const k=u.c.text;freq[k]=(freq[k]||0)+1}
-  const top=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,8),fmax=top[0]?.[1]||1;
-  const maxS=Math.max(1,...logics.map(L=>Math.max(L.sets,L.moves)));
-  const span=events.length?`${events[0].time} to ${events[events.length-1].time}`:'';
-  $('#results').innerHTML=`<h2 class="finding">${bad?`${bad} movement${bad>1?'s':''} happened without the logic set`:'Every movement had its logic set'}</h2>
-  <div class="figs">
-   <div class="fig"><b>${logics.length}</b><span>logics checked</span></div>
-   <div class="fig"><b>${events.length.toLocaleString()}</b><span>events read${span?`, ${esc(span)}`:''}</span></div>
-   <div class="fig"><b>${sets}</b><span>times a logic was set</span></div>
-   <div class="fig"><b>${mv}</b><span>movements checked</span></div>
-   <div class="fig${bad?' bad':''}"><b>${bad}</b><span>movements without logic</span></div>
-   <div class="fig${V.length-bad?' bad':''}"><b>${V.length-bad}</b><span>signals cleared without logic</span></div>
-  </div>
-  <h3 style="margin:26px 0 8px;font-size:20px">Problems found</h3>
-  ${V.length?`<div class="row" style="margin-bottom:8px"><input type="text" id="q" placeholder="Filter by signal, logic or element" aria-label="Filter" style="flex:1 1 220px"><select id="qt" aria-label="Type"><option value="">All types</option><option>Movement</option><option>Signal cleared</option><option>No logic defined</option></select><button id="b-copy">Copy table</button><button id="b-csv">Download CSV</button><span id="copied" class="note"></span></div>
-  <div class="scroll"><table class="stack" id="vt"><thead><tr><th>Time</th><th>Signal</th><th>What happened</th><th>Logic</th><th>Condition not met</th></tr></thead><tbody></tbody></table></div>`:'<p>None. Every movement and signal clearance had all its conditions met.</p>'}
-  ${top.length?`<h3 style="margin:26px 0 8px;font-size:20px">Conditions that failed most</h3><div class="bars">${top.map(([k,n])=>`<div><span>${esc(k)}</span><div class="bar"><i style="width:${n/fmax*100}%"></i></div><b>${n}</b></div>`).join('')}</div>`:''}
-  <h3 style="margin:26px 0 8px;font-size:20px">Each logic</h3>
-  <div class="scroll"><table class="stack"><thead><tr><th>Logic</th><th>From → to</th><th>Times set</th><th>Movements</th><th>Without logic</th><th>Conditions all met</th><th>Conditions</th></tr></thead><tbody>
-  ${logics.map(L=>`<tr><td><b>${esc(L.id)}</b></td><td>${esc(L.from)}${L.to?' → '+esc(L.to):''}</td><td><div class="row" style="flex-wrap:nowrap"><span style="width:2.5em">${L.sets}</span><div class="bar" style="flex:1"><i style="width:${L.sets/maxS*100}%"></i></div></div></td><td>${L.moves}${L.movesUnv?`<br><span class="note">${L.movesUnv} not fully verified</span>`:''}${L.partial?`<br><span class="note">+${L.partial} incomplete</span>`:''}</td><td>${L.viol?`<span class="tag m">${L.viol}</span>`:'0'}</td><td>${L.met}</td><td class="note">${L.conds.map(c=>esc(c.text)).join('; ')}${L.trigger?`<br>Trigger: ${esc(L.trigger.text)}`:''}</td></tr>`).join('')}
-  </tbody></table></div>
-  <p class="note">Times set: the From signal cleared while every condition held. Conditions all met: how often all conditions became true at once, whether or not the signal cleared.</p>`;
-  if(V.length){const draw=()=>{const q=norm($('#q').value),qt=$('#qt').value;
-      const rows=V.filter(v=>(!qt||v.type===qt)&&(!q||norm([v.signal,v.logic,v.how,...v.unmet.map(u=>u.c.text)].join(' ')).includes(q)));
-      $('#vt tbody').innerHTML=rows.slice(0,2000).map(v=>`<tr><td>${esc(v.time)}</td><td><b>${esc(v.signal)}</b></td><td><span class="tag ${v.type==='Movement'?'m':'n'}">${esc(v.type)}</span><br><span class="note">${esc(v.how)} · row ${v.row}</span></td><td>${esc(v.logic)}${v.to?' → '+esc(v.to):''}${v.others?`<br><span class="note">closest of ${v.others+1} logics from this signal</span>`:''}</td><td>${unmetHTML(v)}</td></tr>`).join('')+(rows.length>2000?`<tr><td colspan="5">Showing 2,000 of ${rows.length}. Use the filter or download the CSV.</td></tr>`:'')};
-    draw();$('#q').addEventListener('input',draw);$('#qt').addEventListener('change',draw);
-    const table=()=>[['Time','Signal','Type','Event','Event row','Logic','To signal','Conditions not met'],...V.map(v=>[v.time,v.signal,v.type,v.how,v.row,v.logic,v.to,v.nologic?'No logic defined for this signal':v.unmet.map(u=>`${u.c.text} (was ${u.was??'unknown'})`).join('; ')])];
-    $('#b-csv').addEventListener('click',()=>download('logic-violations.csv',toCSV(table())));
-    $('#b-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(table().map(r=>r.join('\t')).join('\n'));$('#copied').textContent='Copied. Paste into Excel.'}catch(e){$('#copied').textContent='Copy was blocked by the browser.'}})}}
-
+  out.classList.add('hidden')}
+const isMov=t=>t==='SOC'||t==='Movement at signal ON';
 const TYPES=[
- ['Movement','A train ran signal to signal on a route that was not set (signal not cleared or an input wrong).',1],
- ['Signal cleared','The signal went off while an input relay (point, track, LC, main signal) was wrong.',1],
- ['Not verified','A train ran the route, but it could not be checked: its signal has no relay in the log, or the route has only one track circuit and the train direction is unknown.',0],
- ['Not fully verified','The route was set and the train ran correctly, but some of its conditions have no relay in the log, so those were not checked.',0],
- ['Relay log gap','Looked like a fault, but every failing relay has a missed change in the log (the same state logged twice), so it is a data logger gap.',0],
- ['Track failure?','Several track circuits of a route dropped in the same second, which a train cannot do.',0],
- ['Incomplete movement','A train entered the route but did not reach the last track before the exit signal.',0]];
+ ['SOC','Signal out of correspondence: loco movement over a route whose route set relay (RSR) was not picked up.',1],
+ ['Movement at signal ON','Loco movement over a route that was set, but the entry signal was not taken OFF.',1],
+ ['Signal OFF, route not set','Signal taken OFF while a route condition (point detection, track circuit, LC gate or signal) was not proved.',1],
+ ['Not verified','Movement could not be checked: the signal has no relay in the data logger record, or the route has a single track circuit and the direction of movement is unknown.',0],
+ ['Partly verified','Route set and movement correct, but some route conditions have no relay in the data logger record and were not checked.',0],
+ ['Logger gap','Every failing relay shows a missed state change (the same state logged twice), so this is a data logger gap, not a fault.',0],
+ ['Suspected track failure','Several track circuits of the route dropped in the same second, which a movement cannot cause.',0],
+ ['Incomplete run','Movement entered the route but did not reach the last track circuit before the exit signal.',0]];
 const wasTxt=w=>w==null?'unknown':w==='DROP'?'Drop':w==='PICKUP'?'PickUp':String(w).toLowerCase();
 // conditions are shown by their relay name; only a condition with no relay in the log keeps its TOC wording
 const tinTag=c=>c&&c.kind==='tin'?` (TIN ${c.tin})`:'';
@@ -839,7 +920,7 @@ const lab=c=>c.el?c.el+tinTag(c):(c.staticRel?c.staticRel+' (true values only)':
 const when=u=>`${u.since?' '+u.since:u.imgAt?' (seen in true value '+u.imgAt+')':''}${u.back?`, ${wasTxt(u.c.need)} again ${u.back}`:u.repeat?', next entry repeats (log gap)':u.since||u.imgAt?`, no ${wasTxt(u.c.need)} again in log`:''}`;
 const whenNC=u=>u.since||u.back?` (${u.since?`${wasTxt(u.c.need==='DROP'?'PICKUP':'DROP')} since ${u.since}`:''}${u.since&&u.back?', ':''}${u.back?`${wasTxt(u.c.need)} at ${u.back}`:`no ${wasTxt(u.c.need)} later in log`})`:'';
 const tvWhen=x=>x.st==null?'':` ${x.since?x.since:'(before log start)'}${x.back?`, ${wasTxt(x.need)} again ${x.back}`:`, no ${wasTxt(x.need)} again in log`}`;
-const unmetLine=u=>u.c.el?(u.was==='not cleared'?`${u.c.el}${tinTag(u.c)} no ${wasTxt(u.c.need)}`:`${u.c.el}${tinTag(u.c)} ${wasTxt(u.was)}${when(u)}`):`${lab(u.c)} ${u.was}`;
+const unmetLine=u=>u.c.el?(u.was==='not OFF'?`${u.c.el}${tinTag(u.c)} no ${wasTxt(u.c.need)}`:`${u.c.el}${tinTag(u.c)} ${wasTxt(u.was)}${when(u)}`):`${lab(u.c)} ${u.was}`;
 // the same relay can stand for several TOC conditions: list it once
 const uniq=(a,k)=>{const s=new Set();return a.filter(x=>{const v=k(x);if(s.has(v))return false;s.add(v);return true})};
 function renderKavach({routes,events,r,gaps=[]}){
@@ -848,9 +929,9 @@ function renderKavach({routes,events,r,gaps=[]}){
   // rows within 10 minutes of a blank period in the log may be missing events
   const rOf=new Map(routes.map(L=>[`${L.entry} → ${L.exit}|${L.sno}`,L])),routeOf=v=>rOf.get(`${v.logic}|${v.sno}`),tinOpenOf=v=>(routeOf(v)||{}).tinOpen||[],isCO=v=>!!(routeOf(v)||{}).callon||/^C\d/.test(v.signal||'');
   const near=v=>gaps.find(g=>v.key>=g.a-600000&&v.key<=g.b+600000);
-  const V=[...r.viol,...r.flick].sort((a,b)=>a.key-b.key||a.row-b.row),cnt={};for(const v of V)cnt[v.type]=(cnt[v.type]||0)+1;cnt['Fully verified']=routes.reduce((a,L)=>a+L.moves-L.movesUnv,0)-(cnt['Movement']||0);
-  const nMove=r.viol.filter(v=>v.type==='Movement').length,nClr=r.viol.filter(v=>v.type==='Signal cleared').length,nClrMass=r.viol.filter(v=>v.type==='Signal cleared'&&v.note).length;
-  const sets=routes.reduce((a,L)=>a+L.sets,0),moves=routes.reduce((a,L)=>a+L.moves,0),nNV=r.flick.filter(v=>v.type==='Not verified').length,nPV=r.flick.filter(v=>v.type==='Not fully verified').length,setsUnv=routes.reduce((a,L)=>a+L.setsUnv,0);
+  const V=[...r.viol,...r.flick].sort((a,b)=>a.key-b.key||a.row-b.row),cnt={};for(const v of V)cnt[v.type]=(cnt[v.type]||0)+1;cnt['Verified']=routes.reduce((a,L)=>a+L.moves-L.movesUnv,0)-(cnt['SOC']||0)-(cnt['Movement at signal ON']||0);
+  const nMove=r.viol.filter(v=>isMov(v.type)).length,nClr=r.viol.filter(v=>v.type==='Signal OFF, route not set').length,nClrMass=r.viol.filter(v=>v.type==='Signal OFF, route not set'&&v.note).length;
+  const sets=routes.reduce((a,L)=>a+L.sets,0),moves=routes.reduce((a,L)=>a+L.moves,0),nNV=r.flick.filter(v=>v.type==='Not verified').length,nPV=r.flick.filter(v=>v.type==='Partly verified').length,setsUnv=routes.reduce((a,L)=>a+L.setsUnv,0);
   const used=routes.filter(L=>L.clears||L.moves),maxS=Math.max(1,...routes.map(L=>L.clears));
   const span=events.length?`${events[0].time} to ${events[events.length-1].time}`:'';
   const freq={};for(const v of r.viol)for(const u of v.unmet){if(u.secondary||u.c.sig)continue;const k=lab(u.c);freq[k]=(freq[k]||0)+1}
@@ -871,29 +952,30 @@ const tok=k.replace(/^(Point|Track|LC|Main signal)\s+/i,'').replace(/\s*\(.*?\)\
     const need=x=>/ occupied/i.test(k)?'DROP':'PICKUP';
     return {tok,list:hits.map(x=>[x,need(x)])}};
   const condTxt=L=>L.conds.map(c=>c.el?`${esc(c.el)}${esc(tinTag(c))} ${wasTxt(c.need)}${c.manual?' <span class="note">(set by you)</span>':''}`:`<span class="miss" title="No matching relay in the log, so this condition was skipped">${esc(lab(c))} <b>(not in log)</b></span>`).join('; ')+((L.tinOpen||[]).length?`; <span class="note" title="Give each TIN its track relay under Relays not found to check it">TIN ${L.tinOpen.map(esc).join(', ')} <b>(no relay given)</b></span>`:'');
-  $('#results').innerHTML=`${gaps.length?`<div class="gapw" role="alert"><b>⚠ ${gaps.length} blank period${gaps.length>1?'s':''} in the log${S.stn?' for '+esc(S.stn):''}</b> (over 20 minutes with no relay rows). Nothing in these times is checked; if it was not a quiet period, a log file is missing.<ul>${gaps.map(g=>`<li><b>${esc(tt(g.at))}</b> to <b>${esc(tt(g.bt))}</b> · ${dur(g.b-g.a)}</li>`).join('')}</ul></div>`:''}${S.logic.inferred?`<div class="gapw" style="border-color:var(--sky);background:var(--card)"><b>No TOC for station ${esc(S.stn)}: secondary check.</b> Routes are taken from the route relays (…RSR) in the log: entry and exit from the relay name, route tracks from the tracks named after the entry signal, overlap from the first track named after the exit signal. Points and LC are not checked. Signal and point blanks are checked from the log alone. Add the TOC for a full check.</div>`:''}${S.stn?`<p class="note" style="margin:0 0 4px">Station <b>${esc(S.stn)}</b> · ${esc(S.logic.name)}</p>`:''}<h2 class="finding">${nMove?`${nMove} train movement${nMove>1?'s':''} entered a route that was not set`:(nNV+nPV?`No movement faults found, but ${nNV+nPV} of ${moves} movements could not be fully verified`:'Every train movement entered a route that was set')}</h2>
+  $('#results').innerHTML=`${gaps.length?`<div class="gapw" role="alert"><b>⚠ ${gaps.length} blank period${gaps.length>1?'s':''} in the log${S.stn?' for '+esc(S.stn):''}</b> (over 20 minutes with no relay rows). Nothing in these times is checked; if it was not a quiet period, a log file is missing.<ul>${gaps.map(g=>`<li><b>${esc(tt(g.at))}</b> to <b>${esc(tt(g.bt))}</b> · ${dur(g.b-g.a)}</li>`).join('')}</ul></div>`:''}${S.logic.inferred?`<div class="gapw" style="border-color:var(--sky);background:var(--card)"><b>No TOC for station ${esc(S.stn)}: secondary check.</b> Routes are taken from the route relays (…RSR) in the log: entry and exit from the relay name, route tracks from the tracks named after the entry signal, overlap from the first track named after the exit signal. Points and LC are not checked. Signal and point blanks are checked from the log alone. Add the TOC for a full check.</div>`:''}${S.stn?`<p class="note" style="margin:0 0 4px">Station <b>${esc(S.stn)}</b> · ${esc(S.logic.name)}</p>`:''}<h2 class="finding">${nMove?`${nMove} SOC: movement over a route that was not set`:(nNV+nPV?`No SOC found; ${nNV+nPV} of ${moves} movements could not be fully verified`:'No SOC: every movement was over a route that was set')}</h2>
   <div class="figs">
    <div class="fig"><b>${used.length}/${routes.length}</b><span>routes used</span></div>
    <div class="fig"><b>${events.filter(e=>!e.img).length.toLocaleString()}</b><span>relay events${events.some(e=>e.img)?` (+${events.filter(e=>e.img).length.toLocaleString()} true values)`:""}</span></div>
    <div class="fig"><b>${sets}</b><span>times logic set</span></div>
-   <div class="fig"><b>${moves}</b><span>train runs</span></div>
-   <div class="fig${nMove?' bad':''}"><b>${nMove}</b><span>movement faults</span></div>
-   <div class="fig${nClr?' bad':''}"><b>${nClr}</b><span>signal cleared faults</span></div>
+   <div class="fig"><b>${moves}</b><span>movements</span></div>
+   <div class="fig${nMove?' bad':''}"><b>${nMove}</b><span>SOC</span></div>
+   <div class="fig${nClr?' bad':''}"><b>${nClr}</b><span>signal OFF, route not set</span></div>
    ${gaps.length?`<div class="fig bad"><b>${gaps.length}</b><span>blank log periods</span></div>`:""}
   </div>
   <p class="note" style="margin:6px 0 0">${esc(span)}</p>
-  <div class="row gasonly" style="margin-top:14px"><button class="pri" id="b-sheet">Save results to Google Sheet</button><span id="sheet-st" class="note"></span></div>
+  <div class="row" style="margin-top:14px"><button type="button" id="b-all" title="One Excel file for each station, one sheet for each section">Save all stations (Excel)</button><span id="all-st" class="note"></span></div>
+  <div class="row gasonly" style="margin-top:8px"><button class="pri" id="b-sheet">Save results to Google Sheet</button><span id="sheet-st" class="note"></span></div>
   <div class="row tfrow trbar" style="margin-top:12px"><span class="note">Time from</span><input type="datetime-local" step="1" id="tr-a" aria-label="From time" min="${esc(isoT(events[0]?.time))}" max="${esc(isoT(events.at(-1)?.time))}"><span class="note">to</span><input type="datetime-local" step="1" id="tr-b" aria-label="To time" min="${esc(isoT(events[0]?.time))}" max="${esc(isoT(events.at(-1)?.time))}"><button type="button" id="tr-x">Clear</button><span id="tr-st" class="note"></span></div>
   <nav class="sxbar" aria-label="Sections"><span class="note">Show:</span>${[['prob','Problems'],['co','Calling-on'],['why','Why not set'],['rt','Each route'],['bl','Blank signals & points'],['nf','Relays not found'],['idle','Relays not operated'],...(multiDay?[['day','Each day']]:[])].map(([k,l])=>`<button type="button" class="sxb" data-sxk="${k}">${l}</button>`).join('')}</nav>
   <div class="sx" data-sx="day">
   ${multiDay?(()=>{const days=[...new Set(events.map(e=>day(e.time)))],ev=new Map(),st=new Map();for(const e of events)if(!e.img)ev.set(day(e.time),(ev.get(day(e.time))||0)+1);for(const L of routes)for(const k of L.setLog||[]){const d=fmtTime(k).slice(0,10);st.set(d,(st.get(d)||0)+1)}
     const c=(d,t)=>V.filter(v=>day(v.time)===d&&v.type===t).length;
-    return `<h3 style="margin:22px 0 8px;font-size:20px">Each day</h3><div class="scroll"><table><thead><tr><th>Day</th><th>Relay events</th><th>Logic set</th><th>Movement faults</th><th>Signal cleared faults</th><th>Not verified</th><th>Blank log periods</th></tr></thead><tbody>${days.map(d=>`<tr><td><b>${d}</b></td><td>${(ev.get(d)||0).toLocaleString()}</td><td>${st.get(d)||0}</td><td>${c(d,'Movement')?`<span class="tag m">${c(d,'Movement')}</span>`:0}</td><td>${c(d,'Signal cleared')?`<span class="tag m">${c(d,'Signal cleared')}</span>`:0}</td><td>${c(d,'Not verified')}</td><td>${gaps.filter(g=>day(g.at)===d||day(g.bt)===d).length}</td></tr>`).join('')}</tbody></table></div>`})():''}
+    return `<h3 style="margin:22px 0 8px;font-size:20px">Each day</h3><div class="scroll"><table><thead><tr><th>Day</th><th>Relay events</th><th>Logic set</th><th>SOC</th><th>Signal OFF, route not set</th><th>Not verified</th><th>Blank log periods</th></tr></thead><tbody>${days.map(d=>`<tr><td><b>${d}</b></td><td>${(ev.get(d)||0).toLocaleString()}</td><td>${st.get(d)||0}</td><td>${(c(d,'SOC')+c(d,'Movement at signal ON'))?`<span class="tag m">${(c(d,'SOC')+c(d,'Movement at signal ON'))}</span>`:0}</td><td>${c(d,'Signal OFF, route not set')?`<span class="tag m">${c(d,'Signal OFF, route not set')}</span>`:0}</td><td>${c(d,'Not verified')}</td><td>${gaps.filter(g=>day(g.at)===d||day(g.bt)===d).length}</td></tr>`).join('')}</tbody></table></div>`})():''}
   </div>
   <div class="sx" data-sx="prob">
   <h3 style="margin:26px 0 8px;font-size:20px">Problems found <span class="note" style="font:400 14px Inter,system-ui">click the types to show or hide them</span></h3>
-  <div class="pills">${[['Fully verified','Route set and every condition checked and correct.',2],...TYPES].map(([t,d,f])=>`${f===2?`<span class="pill ok" title="${esc(d)}"><b>${(cnt[t]||0).toLocaleString()}</b>${esc(t)}</span>`:`<button type="button" class="pill${f===1?' f':''}" data-t="${esc(t)}" title="${esc(d)}: click to show or hide"><b>${(cnt[t]||0).toLocaleString()}</b>${esc(t)}</button>`}`).join('')}</div>
-  ${V.length?`<div class="row" style="margin-bottom:8px"><input type="text" id="q" placeholder="Filter by signal, route, relay or condition" aria-label="Filter" style="flex:1 1 220px">${multiDay?`<select id="qd" aria-label="Day"><option value="">All days (${[...new Set(events.map(e=>day(e.time)))].length})</option>${[...new Set(events.map(e=>day(e.time)))].map(d=>{const f=V.filter(v=>day(v.time)===d&&(v.type==='Movement'||v.type==='Signal cleared')).length;return `<option value="${d}">${d} · ${f} fault${f===1?'':'s'}</option>`}).join('')}</select>`:''}<label class="chips" style="display:flex"><label title="Signal cleared faults where 4 or more signals went off in the same second"><input type="checkbox" id="qm" checked>Hide mass events</label></label><button id="b-copy">Copy table</button><button id="b-csv">Download CSV</button><span id="copied" class="note"></span></div>
+  <div class="pills">${[['Verified','Route set and every condition checked and correct.',2],...TYPES].filter(([t])=>t!=='Movement at signal ON'||cnt[t]).map(([t,d,f])=>`${f===2?`<span class="pill ok" title="${esc(d)}"><b>${(cnt[t]||0).toLocaleString()}</b>${esc(t)}</span>`:`<button type="button" class="pill${f===1?' f':''}" data-t="${esc(t)}" title="${esc(d)}: click to show or hide"><b>${(cnt[t]||0).toLocaleString()}</b>${esc(t)}</button>`}`).join('')}</div>
+  ${V.length?`<div class="row" style="margin-bottom:8px"><input type="text" id="q" placeholder="Filter by signal, route, relay or condition" aria-label="Filter" style="flex:1 1 220px">${multiDay?`<select id="qd" aria-label="Day"><option value="">All days (${[...new Set(events.map(e=>day(e.time)))].length})</option>${[...new Set(events.map(e=>day(e.time)))].map(d=>{const f=V.filter(v=>day(v.time)===d&&(isMov(v.type)||v.type==='Signal OFF, route not set')).length;return `<option value="${d}">${d} · ${f} fault${f===1?'':'s'}</option>`}).join('')}</select>`:''}<label class="chips" style="display:flex"><label title="Signal OFF faults where 4 or more signals were taken OFF in the same second (power supply or data logger event)"><input type="checkbox" id="qm" checked>Hide simultaneous events</label></label><button id="b-copy">Copy table</button><button id="b-csv">Download CSV</button><span id="copied" class="note"></span></div>
   <div class="scroll"><table class="stack" id="vt"><thead><tr><th>Time</th><th>Route</th><th>Type</th><th>Logic not set → set again, and why</th></tr></thead><tbody></tbody></table></div>`:'<p>None found.</p>'}
   </div>
   <div class="sx" data-sx="co">
@@ -907,7 +989,7 @@ const tok=k.replace(/^(Point|Track|LC|Main signal)\s+/i,'').replace(/\s*\(.*?\)\
   <div class="sx" data-sx="rt">
   <h3 style="margin:26px 0 8px;font-size:20px">Each route</h3>
   <div class="row" style="margin-bottom:8px"><input type="search" class="tf" placeholder="Search route, signal or relay…" aria-label="Search routes" style="flex:1 1 220px"><select id="qa" aria-label="Which routes"><option value="u">Used routes (${used.length})</option><option value="n">Routes not used (${routes.filter(L=>!(L.clears||L.moves)&&!L.callon).length})</option><option value="a">All routes (${routes.length})</option></select></div>
-  <div class="scroll"><table class="stack" id="rt"><thead><tr><th>S.No</th><th>Route</th><th title="Signal off with every condition true">Logic true</th><th>Signal off</th><th>Movements</th><th title="Signal off or train moved with a condition false">Logic false</th><th>Not set because</th><th>Signal blank</th><th>Checked</th><th>Conditions</th></tr></thead><tbody></tbody></table></div>
+  <div class="scroll"><table class="stack" id="rt"><thead><tr><th>S.No</th><th>Route</th><th title="Signal taken OFF with every condition proved">Logic true</th><th>Signal OFF</th><th>Movements</th><th title="Signal off or train moved with a condition false">Logic false</th><th>Not set because</th><th>Signal blank</th><th>Checked</th><th>Conditions</th></tr></thead><tbody></tbody></table></div>
   </div>
   <div class="sx" data-sx="nf">
   <details class="mr" open><summary>Relays not found (${mkeys.length}${r.manualUsed.size?', '+r.manualUsed.size+' entered by you':''})</summary>
@@ -932,7 +1014,7 @@ const tok=k.replace(/^(Point|Track|LC|Main signal)\s+/i,'').replace(/\s*\(.*?\)\
    <p class="note">Relays the TOC expects that never changed in this log.</p>
    ${r.idle.length?`<div class="row tfrow"><input type="search" class="tf" placeholder="Search relay…" aria-label="Search" style="flex:1 1 220px"><select class="tfk" aria-label="Group"><option value="">All groups</option>${[...new Set(r.idle.map(x=>x.group))].map(g=>`<option value="${esc(g)}">${esc(g)} (${r.idle.filter(x=>x.group===g).length})</option>`).join('')}</select></div><div class="scroll"><table class="mt"><thead><tr><th>Relay</th><th>Group</th><th>Status</th></tr></thead><tbody>${r.idle.map(x=>`<tr data-k="${esc(x.group)}"><td><b>${esc(x.relay)}</b></td><td class="note">${esc(x.group)}</td><td class="note">${esc(x.why)}</td></tr>`).join('')}</tbody></table></div>`:'<p>Every expected relay operated at least once.</p>'}
   </details></div>`;
-  let drawR=()=>{const w=$('#qa').value,isU=L=>!!(L.clears||L.moves);$('#rt tbody').innerHTML=routes.filter(L=>w==='a'||(w==='u'?isU(L):!isU(L)&&!L.callon)).map(L=>`<tr><td>${esc(L.sno)}</td><td><b>${esc(L.entry)} → ${esc(L.exit)}</b><br><span class="note">${esc(L.line)}</span>${L.timeline.length?`<details class="tl"><summary>Timeline (${L.timeline.length})</summary><ol>${L.timeline.map(t=>`<li class="${/NOT set|INPUT FAILED|already wrong/.test(t.ev)?'bad':/normal|log gap/.test(t.ev)?'':'ok'}"><b>${esc(tt(t.time))}</b> ${esc(t.ev)}<br><span class="note">${esc(t.info)}</span></li>`).join('')}</ol></details>`:''}</td><td><div class="row" style="flex-wrap:nowrap"><span style="width:2.5em">${L.sets}</span><div class="bar" style="flex:1"><i style="width:${L.sets/maxS*100}%"></i></div></div></td><td>${L.clears}</td><td>${L.moves}${L.movesUnv?`<br><span class="note">${L.movesUnv} not fully verified</span>`:''}${L.partial?`<br><span class="note">+${L.partial} incomplete</span>`:''}</td><td>${L.viol?`<span class="tag m">${L.viol}</span>`:'0'}</td><td class="why">${L.why&&L.why.length?L.why.map(w=>`<div><b>${w.pct}%</b> ${esc(w.el)}</div>`).join(''):'—'}</td><td>${(()=>{const n=(r.blanks||[]).filter(x=>x.kind==='signal'&&x.sig===L.sig).length;return n?`<span class="tag m">${n}</span>`:'0'})()}</td><td>${!L.clr?'<span class="tag n">Signal not in log</span>':L.skipped.length?`<span class="tag n">Partly: ${L.skipped.length} not in log</span>`:'<span class="tag">Fully</span>'}</td><td class="note">${condTxt(L)}</td></tr>`).join('')};
+  let drawR=()=>{const w=$('#qa').value,isU=L=>!!(L.clears||L.moves);$('#rt tbody').innerHTML=routes.filter(L=>w==='a'||(w==='u'?isU(L):!isU(L)&&!L.callon)).map(L=>`<tr><td>${esc(L.sno)}</td><td><b>${esc(L.entry)} → ${esc(L.exit)}</b><br><span class="note">${esc(L.line)}</span>${L.timeline.length?`<details class="tl"><summary>Timeline (${L.timeline.length})</summary><ol>${L.timeline.map(t=>`<li class="${/route not set|INPUT FAILED|already wrong/.test(t.ev)?'bad':/normal|logger gap/.test(t.ev)?'':'ok'}"><b>${esc(tt(t.time))}</b> ${esc(t.ev)}<br><span class="note">${esc(t.info)}</span></li>`).join('')}</ol></details>`:''}</td><td><div class="row" style="flex-wrap:nowrap"><span style="width:2.5em">${L.sets}</span><div class="bar" style="flex:1"><i style="width:${L.sets/maxS*100}%"></i></div></div></td><td>${L.clears}</td><td>${L.moves}${L.movesUnv?`<br><span class="note">${L.movesUnv} not fully verified</span>`:''}${L.partial?`<br><span class="note">+${L.partial} incomplete</span>`:''}</td><td>${L.viol?`<span class="tag m">${L.viol}</span>`:'0'}</td><td class="why">${L.why&&L.why.length?L.why.map(w=>`<div><b>${w.pct}%</b> ${esc(w.el)}</div>`).join(''):'—'}</td><td>${(()=>{const n=(r.blanks||[]).filter(x=>x.kind==='signal'&&x.sig===L.sig).length;return n?`<span class="tag m">${n}</span>`:'0'})()}</td><td>${!L.clr?'<span class="tag n">Signal not in log</span>':L.skipped.length?`<span class="tag n">Partly: ${L.skipped.length} not in log</span>`:'<span class="tag">Fully</span>'}</td><td class="note">${condTxt(L)}</td></tr>`).join('')};
   const drawR0=drawR;drawR=()=>{drawR0();const b=$('#rt').closest('.sx');if(b)tf(b)};drawR();$('#qa').addEventListener('change',drawR);
   {const shown=new Set(JSON.parse(localStorage.getItem('svSections')||'["prob"]'));const sync=()=>{document.querySelectorAll('.sx').forEach(x=>x.hidden=!shown.has(x.dataset.sx));document.querySelectorAll('.sxb').forEach(x=>{const on=shown.has(x.dataset.sxk);x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})};
    document.querySelectorAll('.sxb').forEach(x=>x.addEventListener('click',()=>{const k=x.dataset.sxk;shown.has(k)?shown.delete(k):shown.add(k);try{localStorage.setItem('svSections',JSON.stringify([...shown]))}catch(e){}sync()}));sync()}
@@ -957,13 +1039,13 @@ const tok=k.replace(/^(Point|Track|LC|Main signal)\s+/i,'').replace(/\s*\(.*?\)\
   const trSet=()=>{TR.a=($('#tr-a').value||'').replace('T',' ');TR.b=($('#tr-b').value||'').replace('T',' ');drawRef();document.querySelectorAll('.sx').forEach(x=>tf(x))};
   $('#tr-a').addEventListener('change',trSet);$('#tr-b').addEventListener('change',trSet);$('#tr-x').addEventListener('click',()=>{$('#tr-a').value=$('#tr-b').value='';trSet()});
   if(!V.length)return;
-  const sel=new Set(JSON.parse(localStorage.getItem('svTypes')||'["Movement","Signal cleared"]'));
+  const sel=new Set(JSON.parse(localStorage.getItem('svTypes2')||'["SOC","Movement at signal ON","Signal OFF, route not set"]'));
   const syncP=()=>document.querySelectorAll('.pill[data-t]').forEach(x=>{const on=sel.has(x.dataset.t);x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
-  document.querySelectorAll('.pill[data-t]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.t;sel.has(t)?sel.delete(t):sel.add(t);try{localStorage.setItem('svTypes',JSON.stringify([...sel]))}catch(e){}syncP();draw()}));syncP();
+  document.querySelectorAll('.pill[data-t]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.t;sel.has(t)?sel.delete(t):sel.add(t);try{localStorage.setItem('svTypes2',JSON.stringify([...sel]))}catch(e){}syncP();draw()}));syncP();
   const draw=()=>{const q=norm($('#q').value),hm=$('#qm').checked;
     const qd=$('#qd')?.value||'';
-    const rows=V.filter(v=>(!qd||day(v.time)===qd)&&inT(v.time)&&sel.has(v.type)&&!(hm&&v.type==='Signal cleared'&&v.note)&&(!q||norm([v.signal,v.logic,v.how,...v.unmet.map(u=>u.c.text)].join(' ')).includes(q)));
-    const rowH=v=>`<tr><td class="t">${esc(tt(v.time))}</td><td><b>${esc(v.logic)}</b><br><span class="note">S.No ${esc(v.sno)}</span></td><td><span class="tag ${v.type==='Movement'||v.type==='Signal cleared'?'m':'n'}">${esc(v.type)}</span><br><span class="note">${esc(v.how)}</span><br><span class="note" title="Log row">${esc(rowLabel(v.row))}</span>${near(v)?`<br><span class="tag gp">near blank log ${esc(tt(near(v).at))}–${esc(tt(near(v).bt))}</span>`:''}</td><td>${v.lastSet!==undefined?`<div class="ns">Not set from <b class="x">${esc(tt(v.notSet)||'log start')}</b> → set again <b class="o">${esc(tt(v.setAgain)||'not in log')}</b>${v.lastSet?` <span class="note">(last set ${esc(tt(v.lastSet))})</span>`:''}</div>`:v.rsrUp?`<div class="ns">Route relay up from <b class="o">${esc(tt(v.rsrUp))}</b> <span class="note">(route was set)</span></div>`:v.rsr?`<div class="ns">Route relay down from <b class="x">${esc(tt(v.rsrDn)||'log start')}</b> → up again <b class="o">${esc(tt(v.rsrNext)||'not in log')}</b></div>`:''}${(v.type==='Signal cleared'||v.type==='Movement')&&!v.unmet.some(u=>!u.secondary&&u.c.el&&u.was!=='not in log')?`<div class="ns"><b class="x">Cause not found in the log</b> <span class="note">no input relay was wrong; the route relay dropping is only a result${v.unmet.some(u=>u.was==='not in log'||u.was&&String(u.was).startsWith('only'))?', and some inputs are not in the log':''}</span></div>`:''}${v.unmet.length?`<ul class="un">${uniq(v.unmet,u=>u.c.el||u.c.text).map(u=>`<li${u.secondary?' class="note"':''}>${u.c.el?`<b>${esc(u.c.el)}</b>${u.c.tin?` <span class="note">(TIN ${esc(u.c.tin)})</span>`:''} <em>${esc(u.was==='not cleared'?'no '+wasTxt(u.c.need):wasTxt(u.was))}</em><span class="note">${esc(u.was==='not cleared'?whenNC(u):when(u))}</span>`:`<b>${esc(lab(u.c))}</b> <em>${esc(u.was)}</em>`}${u.secondary?' <span class="note">(result, not cause)</span>':''}</li>`).join('')}</ul>`:''}${tinOpenOf(v).length?`<div class="note">TINs not checked (no relay given): ${esc(tinOpenOf(v).join(', '))}</div>`:''}${v.note?`<div class="note">${esc(v.note)}</div>`:''}${v.vals&&v.vals.length?(()=>{const all=uniq(v.vals,x=>x.el),vv=all.filter(x=>!x.result),rr=all.filter(x=>x.result);return `<details class="tv"><summary>True values (${vv.filter(x=>x.ok).length} true, ${vv.filter(x=>!x.ok).length} false)</summary><ul>${vv.map(x=>`<li class="${x.ok?'ok':'bad'}">${x.ok?'✓':'✗'} <b>${esc(x.el)}</b>${x.tin?` <span class="note">(TIN ${esc(x.tin)})</span>`:''} ${esc(wasTxt(x.st))}${x.sig?' <span class="note">(signal)</span>':''}${!x.ok?`<span class="note">${esc(tvWhen(x))}</span>`:''}</li>`).join('')}${rr.map(x=>`<li class="note">· ${esc(x.el)} ${esc(wasTxt(x.st))} (route relay: result, not a cause)</li>`).join('')}${tinOpenOf(v).map(t=>`<li class="note">· TIN ${esc(t)}: no relay given, not checked</li>`).join('')}</ul></details>`})():''}</td></tr>`;
+    const rows=V.filter(v=>(!qd||day(v.time)===qd)&&inT(v.time)&&sel.has(v.type)&&!(hm&&v.type==='Signal OFF, route not set'&&v.note)&&(!q||norm([v.signal,v.logic,v.how,...v.unmet.map(u=>u.c.text)].join(' ')).includes(q)));
+    const rowH=v=>`<tr><td class="t">${esc(tt(v.time))}</td><td><b>${esc(v.logic)}</b><br><span class="note">S.No ${esc(v.sno)}</span></td><td><span class="tag ${isMov(v.type)||v.type==='Signal OFF, route not set'?'m':'n'}">${esc(v.type)}</span><br><span class="note">${esc(v.how)}</span><br><span class="note" title="Log row">${esc(rowLabel(v.row))}</span>${near(v)?`<br><span class="tag gp">near blank log ${esc(tt(near(v).at))}–${esc(tt(near(v).bt))}</span>`:''}</td><td>${v.lastSet!==undefined?`<div class="ns">Not set from <b class="x">${esc(tt(v.notSet)||'log start')}</b> → set again <b class="o">${esc(tt(v.setAgain)||'not in log')}</b>${v.lastSet?` <span class="note">(last set ${esc(tt(v.lastSet))})</span>`:''}</div>`:v.rsrUp?`<div class="ns">Route relay up from <b class="o">${esc(tt(v.rsrUp))}</b> <span class="note">(route was set)</span></div>`:v.rsr?`<div class="ns">Route relay down from <b class="x">${esc(tt(v.rsrDn)||'log start')}</b> → up again <b class="o">${esc(tt(v.rsrNext)||'not in log')}</b></div>`:''}${(v.type==='Signal OFF, route not set'||isMov(v.type))&&!v.unmet.some(u=>!u.secondary&&u.c.el&&u.was!=='not in log')?`<div class="ns"><b class="x">Cause not found in the log</b> <span class="note">no input relay was wrong; the route relay dropping is only a result${v.unmet.some(u=>u.was==='not in log'||u.was&&String(u.was).startsWith('only'))?', and some inputs are not in the log':''}</span></div>`:''}${v.unmet.length?`<ul class="un">${uniq(v.unmet,u=>u.c.el||u.c.text).map(u=>`<li${u.secondary?' class="note"':''}>${u.c.el?`<b>${esc(u.c.el)}</b>${u.c.tin?` <span class="note">(TIN ${esc(u.c.tin)})</span>`:''} <em>${esc(u.was==='not OFF'?'no '+wasTxt(u.c.need):wasTxt(u.was))}</em><span class="note">${esc(u.was==='not OFF'?whenNC(u):when(u))}</span>`:`<b>${esc(lab(u.c))}</b> <em>${esc(u.was)}</em>`}${u.secondary?' <span class="note">(result, not cause)</span>':''}</li>`).join('')}</ul>`:''}${tinOpenOf(v).length?`<div class="note">TINs not checked (no relay given): ${esc(tinOpenOf(v).join(', '))}</div>`:''}${v.note?`<div class="note">${esc(v.note)}</div>`:''}${v.vals&&v.vals.length?(()=>{const all=uniq(v.vals,x=>x.el),vv=all.filter(x=>!x.result),rr=all.filter(x=>x.result);return `<details class="tv"><summary>True values (${vv.filter(x=>x.ok).length} true, ${vv.filter(x=>!x.ok).length} false)</summary><ul>${vv.map(x=>`<li class="${x.ok?'ok':'bad'}">${x.ok?'✓':'✗'} <b>${esc(x.el)}</b>${x.tin?` <span class="note">(TIN ${esc(x.tin)})</span>`:''} ${esc(wasTxt(x.st))}${x.sig?' <span class="note">(signal)</span>':''}${!x.ok?`<span class="note">${esc(tvWhen(x))}</span>`:''}</li>`).join('')}${rr.map(x=>`<li class="note">· ${esc(x.el)} ${esc(wasTxt(x.st))} (route relay: result, not a cause)</li>`).join('')}${tinOpenOf(v).map(t=>`<li class="note">· TIN ${esc(t)}: no relay given, not checked</li>`).join('')}</ul></details>`})():''}</td></tr>`;
     const put=(id,rs)=>{const el=$(id+' tbody');if(el)el.innerHTML=rs.slice(0,2000).map(rowH).join('')+(rs.length>2000?`<tr><td colspan="4">Showing 2,000 of ${rs.length}. Use the filter or download the CSV.</td></tr>`:'')||'<tr><td colspan="4">Nothing matches the filter.</td></tr>'};
     put('#vt',rows.filter(v=>!isCO(v)));put('#vtc',rows.filter(isCO));
     // counts on the type buttons follow the time range (main signals only; calling-on counted in its own section)
@@ -976,12 +1058,472 @@ const tok=k.replace(/^(Point|Track|LC|Main signal)\s+/i,'').replace(/\s*\(.*?\)\
   $('#b-csv').addEventListener('click',()=>download('route-logic-problems.csv',toCSV(table())));
   $('#b-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(table().map(r=>r.join('\t')).join('\n'));$('#copied').textContent='Copied. Paste into Excel.'}catch(e){$('#copied').textContent='Copy was blocked by the browser.'}})}
 
-const NLAB={signal:'Signal name in the log',red:'Signal at red',callon:'Calling-on signal off',route:'Route set relay',pointN:'Point normal',pointR:'Point reverse',track:'Track clear (proving relay)',lc:'LC gate closed'};
+const NLAB={signal:'Signal name in the log',red:'Signal at red',callon:'Calling-on signal OFF',route:'Route set relay',pointN:'Point normal',pointR:'Point reverse',track:'Track clear (proving relay)',lc:'LC gate closed'};
 function getNaming(){const o={};for(const k in NAMING_DEFAULT){const el=$('#nm-'+k);o[k]=(el&&el.value.trim())||NAMING_DEFAULT[k]}return o}
 function drawNaming(vals){$('#naming').innerHTML=Object.keys(NAMING_DEFAULT).map(k=>`<div><label for="nm-${k}">${NLAB[k]}</label><input type="text" id="nm-${k}" value="${esc(vals[k]??NAMING_DEFAULT[k])}" spellcheck="false" style="width:100%;font-family:ui-monospace,monospace;font-size:15px"></div>`).join('')}
 {let saved={};try{saved=JSON.parse(localStorage.getItem('svNaming')||'{}')}catch(e){}drawNaming(saved)}
 $('#b-nreset').addEventListener('click',()=>{try{localStorage.removeItem('svNaming')}catch(e){}drawNaming({});if(GAS)google.script.run.saveNaming(null);run()});
 // inside the Google Sheets app: naming rules live in the spreadsheet so they follow the TOC, not the browser
 if(GAS){document.body.classList.add('gas');google.script.run.withSuccessHandler(n=>{if(n&&typeof n==='object'){drawNaming(n);run()}}).loadNaming()}
+/* ---------- Relay matcher module: Kavach relay names to railway (DL report) relay names, and pickup/drop time comparison with the IXL log ---------- */
+(()=>{
+const rnorm=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');
+const COPY=/(\.L\d|\.J|_F|_K|_J|_M|\.INT|_INT)$/i;
+const OPP={UP:'DOWN',DOWN:'UP'};
+const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+
+// ---------- times ----------
+const XL0=Date.UTC(1899,11,30);
+const tDL=s=>{if(typeof s=='number')return Math.round(XL0+s*864e5);const m=String(s).match(/(\d+)\/(\d+)\/(\d+)\s+(\d+):(\d+):(\d+)(?:[:.](\d+))?/);return m?Date.UTC(+m[3],+m[1]-1,+m[2],+m[4],+m[5],+m[6],m[7]?+(m[7]+'00').slice(0,3):0):NaN};
+const tIX=(d,t)=>{let ms;
+ if(typeof d=='number')ms=Math.floor(d-25569)*864e5;
+ else{const s=String(d).trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(m)ms=Date.UTC(+m[1],+m[2]-1,+m[3]);else{m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(!m)return NaN;ms=Date.UTC(+m[3],+m[1]-1,+m[2])}}
+ if(typeof t=='number')ms+=Math.round((t%1)*864e5);
+ else{const m=String(t).trim().match(/(\d+):(\d+):(\d+)/);if(!m)return NaN;ms+=((+m[1])*3600+(+m[2])*60+(+m[3]))*1000}
+ return ms};
+const iso=ms=>{const f=ms%1000;return new Date(ms).toISOString().slice(0,19)+(f?'.'+String(f).padStart(3,'0')+'000':'')};
+const evType=x=>{const s=String(x).trim().toUpperCase().replace(/\s+/g,'');return s=='UP'||s=='PICKUP'?'UP':s=='DOWN'||s=='DROP'?'DOWN':null};
+const lb=(a,t)=>{let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;if(a[m]<t)lo=m+1;else hi=m}return lo};
+const lbG=(a,t)=>{let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;if(a[m][0]<t)lo=m+1;else hi=m}return lo};
+const nearest=(a,t)=>{const i=lb(a,t);if(i==0)return a[0];if(i==a.length)return a[i-1];return t-a[i-1]<=a[i]-t?a[i-1]:a[i]};
+
+// ---------- reading the three files ----------
+const hdr=(rows,name)=>{for(let i=0;i<Math.min(rows.length,40);i++){const j=(rows[i]||[]).findIndex(c=>String(c).trim().toUpperCase()==name);if(j>=0)return[i,j]}return null};
+function classify(rows){
+ if(hdr(rows,'RELAY NAME')&&hdr(rows,'STATUS'))return'ix';
+ if(hdr(rows,'SIGNAL NAME'))return'dl';
+ const h=rows[0]&&rows[0].map(c=>String(c).toUpperCase());
+ if(h&&h.some(c=>c.includes('KAVACH')))return'tpl';
+ return null}
+function addEv(map,name,ty,t,stn){let e=map.get(name);if(!e){e={UP:[],DOWN:[],stn:stn||''};map.set(name,e)}e[ty].push(t)}
+function finish(map){const g={UP:[],DOWN:[]},by=new Map();let min=Infinity,max=-Infinity;
+ map.forEach((e,n)=>{e.UP.sort((a,b)=>a-b);e.DOWN.sort((a,b)=>a-b);
+  for(const t of e.UP)g.UP.push([t,n]);for(const t of e.DOWN)g.DOWN.push([t,n]);
+  const k=rnorm(n);if(!by.has(k))by.set(k,{n,e});
+  for(const ty of ['UP','DOWN'])if(e[ty].length){min=Math.min(min,e[ty][0]);max=Math.max(max,e[ty][e[ty].length-1])}});
+ g.UP.sort((a,b)=>a[0]-b[0]);g.DOWN.sort((a,b)=>a[0]-b[0]);return{g,by,min,max}}
+// several files of one kind are joined
+function buildDL(parts){const map=new Map();let n=0,files=[];
+ for(const {rows,file} of parts){files.push(file);const [hi,col]=hdr(rows,'SIGNAL NAME'),hs=hdr(rows,'SIGNAL STATUS'),ht=hdr(rows,'SIGNAL TIME'),hn=hdr(rows,'STATION NAME');
+  const cs=hs?hs[1]:col+1,ct=ht?ht[1]:col+2,cn=hn?hn[1]:-1;
+  for(let i=hi+1;i<rows.length;i++){const r=rows[i];if(!r)continue;const nm=String(r[col]??'').trim();if(!nm)continue;
+   const ty=evType(r[cs]);if(!ty)continue;const t=tDL(r[ct]);if(isNaN(t))continue;addEv(map,nm,ty,t,cn>=0?String(r[cn]).trim():'');n++}}
+ return{kind:'dl',file:files.join(', '),map,n,...finish(map)}}
+function buildIX(parts){const map=new Map(),seen=new Set();let n=0,img=0,files=[];
+ for(const {rows,file} of parts){files.push(file);const [hi,cr]=hdr(rows,'RELAY NAME'),cs=hdr(rows,'STATUS')[1],cd=(hdr(rows,'DATE')||[0,0])[1],ct=(hdr(rows,'TIME')||[0,1])[1],cim=(hdr(rows,'IS IMAGE')||[0,-1])[1];
+  for(let i=hi+1;i<rows.length;i++){const r=rows[i];if(!r)continue;const nm=String(r[cr]??'').trim();if(!nm)continue;
+   // "Is Image" = True rows repeat the last state (hourly snapshot): not a real pickup or drop
+   if(cim>=0&&/^true$/i.test(String(r[cim]).trim())){img++;continue}
+   const ty=evType(r[cs]);if(!ty)continue;const t=tIX(r[cd],r[ct]);if(isNaN(t))continue;
+   const k=nm+'|'+ty+'|'+t;if(seen.has(k))continue;seen.add(k);addEv(map,nm,ty,t,'');n++}}
+ return{kind:'ix',file:files.join(', '),map,n,img,...finish(map)}}
+function buildTpl(rows,file){
+ const h=rows[0].map(c=>String(c).trim().toUpperCase());let ki=h.findIndex(c=>c.includes('KAVACH'));if(ki<0)ki=1;
+ const ai=h.findIndex(c=>c.includes('RAILWAY')),pre=new Map(),kav=[];
+ rows.slice(1).forEach(r=>{if(!r)return;const k=String(r[ki]||'').trim();if(!k)return;kav.push(k);const a=ai>=0?String(r[ai]||'').trim():'';if(a)pre.set(k.toUpperCase(),a)});
+ return{kind:'tpl',file,kav,pre}}
+
+// ---------- name search: built-in rules ----------
+const BUILTIN=`skip ^(SPARE\\d*|SSOS_.*|OFC_.*|LC_P.*)$
+^117/118NWKR$ => 117/118NWKP2R
+^(\\d+)([NR])WKR$ => $1$2WKLR, $1$2WKPR, $1$2WKP1R, $1$2WCPR, $1$2WCR, $1$2DKR, $1$2DKR1, $1$2WR
+^(\\d+)/(\\d+)([NR])WKR$ => $1/$2$3WKLR, $1/$2$3WKPR, $1/$2$3WKP1R, $1/$2$3WCPR, $1/$2$3WCR, $1/$2$3DKR, $1/$2$3DKR1, $1/$2$3WR
+^S?(\\d+)DECR$ => $1DECR, $1DR, SH$1DR
+^S?(\\d+)HHECR$ => $1HHECR, $1HHR, SH$1HHR
+^S?(\\d+)HECR$ => $1HECR, $1HR, SH$1HR
+^S?(\\d+)RECR$ => $1RECR, $1GNR, SH$1GNR
+^S?(\\d+)TUECR(_[SJ])?$ => $1TUECR
+^S?(\\d+)UECR(_[SJ])?$ => $1UECR, $1UCR, SH$1UCR, $1_UECBPR
+^S?(\\d+)AECR$ => S$1AURR, $1AURR
+^C(\\d+)HECR$ => C$1HR
+^CO(\\d+)HECR$ => C$1HECR, C$1HR
+^(AM\\d+)HECR$ => $1_HECR, $1_HR
+^AMG(\\d+)HECR$ => AM$1_HECR, AM$1_HR
+^A?(\\d+[A-C]?T)/A?AXTPR$ => $1BXT, $1AXT, $1AXTDAC, $1AXT(A), $1AXT(B), /^$1\\s?TP\\d?R$/, $1CPR
+^A?(\\d+A?)AXT//AXTPR$ => $1TBXT, $1AXT, $1TAXT, $1AXTDAC, $1AXT(A), $1TAXT(A), $1AXT(B), /^$1T?\\s?TP\\d?R$/, $1TCPR
+^(\\d+A?)TPR$ => $1TPPR
+^([A-Z]+\\d?T\\d)TPR$ => $1PR
+^(A\\d+X?)/(A\\d+X?)_([AB])TPR$ => JL-$1/$2($3) TPR, JL-$1/$2$3TPR, JL-$1/$2$3TR, $1/$2$3TPR, S_$1/$2$3TPR
+^A(\\d+X?)/(A\\d+X?)_([AB])TPR$ => JL-B$1/$2($3) TPR, JL-B$1/$2$3TPR
+^A(\\d+)/(\\d+)_([AB])TPR$ => JL-$3$1/$2$3TPR, JL-A$1/$2$3TPR, JL-$3A$1/$2$3TPR, DJA A$1/$2$3TPR, /^JL-\\s?$3\\s?$1\\/$2\\s?$3TPR1?$/, /^JL-\\s?$3\\s?$1\\/$2\\s?$3TPPR$/, JL-$3$1/$2$3TR
+^A(\\d+)_([AB])TPR$ => JL-$2$1$2TPR, JL-$2$1$2TPR-EI RACK, JL-A$1$2TPR-EI RACK
+^([DU])[NP]_DSP_([A-Z0-9]+)_([A-Z0-9]+)$ => /^(?:$2[_\\-\\s]$3|$3[_\\-\\s]$2)[_\\-\\s]$1[DR][_\\-\\s]DO[_\\-\\s]DSPR$/
+^DMOT(\\d)TPR$ => DMOT$1PR, DMO$1PR, DMO$1TP
+^S_(A\\d+)/(\\d+)_([AB])TPR$ => JL-S-$1-A$2$3TPR
+^(\\d+)([NR])WKR$ => /^(\\([A-Z]\\d+\\))?\\s*$1\\s*$2WKR$/`;
+const BI=(()=>{const rules=[],skips=[];BUILTIN.split('\n').forEach(l=>{l=l.trim();if(!l)return;
+ if(/^skip\s/.test(l)){skips.push(new RegExp(l.replace(/^skip\s+/,''),'i'));return}
+ const j=l.indexOf('=>');rules.push({re:new RegExp(l.slice(0,j).trim(),'i'),c:l.slice(j+2).split(',').map(x=>x.trim()).filter(Boolean)})});return{rules,skips}})();
+
+const DEFAULT_SIMPLE=`# One rule per line. Lines starting with # are switched off.
+#   a or b      if a number has no "a" signal, use "b"     (hecr or hbpr)
+#   ignore k    also try the name with k removed             (ignore x)
+#   a = b       try the name with a replaced by b first      (wkr = wk1r)
+#   skip text   leave Kavach names that start with text      (skip spare)
+hecr or hbpr
+ignore x
+ignore z
+wkr = wk1r
+skip spare`;
+// rules are parsed and their regular expressions built once per rules text
+const srCache=new Map();
+function parseSimple(text){text=String(text);if(srCache.has(text))return srCache.get(text);
+ const R={or:[],ignore:[],alias:[],skip:[],errs:[],key:text};
+ text.split('\n').forEach((raw,i)=>{const l=raw.trim();if(!l||l[0]=='#')return;let m;
+  if(m=l.match(/^ignore\s+(\S+)$/i))R.ignore.push(m[1].toUpperCase());
+  else if(m=l.match(/^skip\s+(\S+)$/i))R.skip.push(m[1].toUpperCase());
+  else if(m=l.match(/^(\S+)\s+or\s+(\S+)$/i))R.or.push({a:m[1].toUpperCase().replace(/[^A-Z0-9]/g,''),b:m[2].toUpperCase().replace(/[^A-Z0-9]/g,'')});
+  else if(m=l.match(/^(.+?)\s*=\s*(.+)$/))R.alias.push([m[1].trim(),m[2].trim()]);
+  else R.errs.push('Line '+(i+1)+': write  a or b,  ignore k,  a = b  or  skip text')});
+ R.aliasRe=R.alias.map(([x,y])=>[new RegExp(rx(x),'gi'),y.toUpperCase()]);R.ignoreRe=R.ignore.map(t=>new RegExp(rx(t),'gi'));
+ R.orRe=R.or.map(r=>({...r,re:kindRe(r.a)}));
+ srCache.set(text,R);return R}
+
+// kind of relay, from the name: EC signal relay, TR track relay, WK point relay, LX level crossing, DSP block relay
+const famDL=n=>{const u=String(n).toUpperCase().replace(/\s+/g,'');
+ if(/DSPR|DSR$/.test(u))return'DSP';if(/LXKPR|LXRPR|LXNLR|LXKR|ESRR/.test(u))return'LX';
+ if(/ECR|ECPR|ECBPR|BPR|AURR/.test(u)||/^(SH)?\d+(HHR|HR|DR|GNR|UCR)$/.test(u)||/^C\d+HR$/.test(u)||/^AM\d+_H/.test(u))return'EC';
+ if(/WK|WCPR|WCR|DKR|WLR/.test(u))return'WK';
+ if(/TPR|TPPR|TP\dR|TCPR|AXT|BXT|T\dPR$|TR$/.test(u))return'TR';
+ return''};
+const famK=k=>{const u=String(k).toUpperCase();if(/DSP/.test(u))return'DSP';if(/LXKPR|LXRPR|LXNLR|LXKR|ESRR/.test(u))return'LX';if(/ECR/.test(u))return'EC';if(/WKR/.test(u))return'WK';if(/TPR|AXT/.test(u))return'TR';return''};
+const coreKey=n=>{const m=rnorm(n).replace(/TPPR/g,'TPR').match(/^(.*?(?:ECR|TPR))/);return m?m[1]:null};
+function makeCtx(allNames){const all=new Set(allNames),names=[...all].filter(n=>!COPY.test(n)),set=new Set(names),by=new Map(),core=new Map(),sig=[],sigN=new Map();
+ names.forEach(n=>{const k=rnorm(n);(by.get(k)||by.set(k,[]).get(k)).push(n);const c=coreKey(n);if(c)(core.get(c)||core.set(c,[]).get(c)).push(n);
+  const y=n.toUpperCase().replace(/[\s\-_.]+/g,''),m=y.match(/^([A-Z]*)(\d+)(.*)$/);
+  if(m&&!/\((U|C)\)/.test(m[3])){const s={x:n,p:m[1],n:m[2],r:m[3],k:/^(HHD|HH|D|H|R|U)EC/.test(m[3])?'EC':'OT'};sig.push(s);(sigN.get(s.n)||sigN.set(s.n,[]).get(s.n)).push(s)}});
+ // lookups and name results are remembered: the same name is never searched twice
+ return{names,set,all,by,core,sig,sigN,lk:new Map(),rc:new Map(),fam:new Map()}}
+const numOf=s=>(s.match(/\d+/g)||[]).join('-'),preOf=s=>s.replace(/\d.*$/,'').replace(/[^A-Za-z]/g,'').toUpperCase();
+function lookup(ctx,c){if(ctx.lk.has(c))return ctx.lk.get(c);let out;
+ if(c.length>2&&c[0]=='/'&&c.endsWith('/')){let re;try{re=new RegExp(c.slice(1,-1),'i')}catch(e){re=null}out=re?ctx.names.filter(n=>re.test(n)):[]}
+ else out=ctx.all.has(c)?[c]:ctx.by.get(rnorm(c))||[];
+ ctx.lk.set(c,out);return out}
+// calling-on relays (C3HECR, CO3HECR): the railway relay must carry the same C number (C3HR), not the main signal's 3HR
+const coNum=kav=>{const m=String(kav).toUpperCase().replace(/^TLM_[^_]+_/,'').match(/^CO?(\d+)[A-Z]/);return m?m[1]:null};
+const coRe=n=>new RegExp('(^|[^A-Z])C\\s*O?\\s*'+n+'(?!\\d)','i');
+function pick(kav,h,how){{const c=coNum(kav);if(c&&h.length>1){const re=coRe(c),k=h.filter(n=>re.test(n));if(k.length&&k.length<h.length){h=k;how+=', calling-on C'+c+' kept'}}}
+if(h.length>1&&new Set(h.map(rnorm)).size==1){h=[h.slice().sort((a,b)=>a.length-b.length)[0]];how+=' (same name spelled in several ways, first used)'}
+ if(h.length>1){const sc=n=>(numOf(n)==numOf(kav)?10:0)+(preOf(n)==preOf(kav)?1:0),m=Math.max(...h.map(sc));h=h.filter(n=>sc(n)==m);if(h.length==1)how+=', best number and letter match'}
+ return h.length==1?{st:'ok',val:h[0],how}:{st:'multi',opts:h,val:'',how}}
+function kindRe(A){return new RegExp('^([A-Z]*?)(\\d+)(AM)?'+(A=='ECR'?'(?:HHD|HH|D|H|R|U)ECR':A))}
+function numberFirst(ctx,f,SR){
+ const F=f.toUpperCase(),isAM=s=>/AM|AGM/.test(s.p),byN=n=>ctx.sigN.get(n)||[];
+ const best=(L,sc)=>{if(!L.length)return[];const mx=Math.max(...L.map(sc));return L.filter(s=>sc(s)==mx).map(s=>s.x)};
+ const alts=SR.orRe.filter(r=>r.re.test(F));
+ const alt=(m,own)=>{const p=m[1],n=m[2],am=!!m[3]||/AM|AGM/.test(p),pf=s=>s.p==p||s.p==p+(m[3]||'')?6:1;
+  for(const r of alts){let L=byN(n).filter(s=>s.r.startsWith(r.b)&&am==isAM(s));if(own)L=L.filter(s=>s.p==p);
+   if(L.length)return{h:best(L,s=>pf(s)+(/A\)?$/.test(s.r)?1:0)),how:'number first, '+r.b+' signal because no '+r.a+' exists'}}
+  return null};
+ const m=F.match(/^([A-Z]*?)(\d+)(AM)?(HH|D|H|R|U)ECR.*$/);
+ if(!m){const k=alts.length&&F.match(alts[0].re);return k?alt(k,false):null}
+ const p=m[1],n=m[2],t=m[4],am=!!m[3]||/AM|AGM/.test(p);
+ const pref=s=>s.p==p||s.p==p+(m[3]||'')?6:(p=='S'&&s.p==''?2:1);
+ let L=byN(n).filter(s=>{if(s.k!='EC'||am!=isAM(s))return false;const st=s.r.match(/^(HHD|HH|D|H|R|U)EC/)[1];return st==t||(st=='HHD'&&(t=='HH'||t=='D'))});
+ if(/^CO?$/.test(p)){const c=L.filter(s=>/^C/.test(s.p));if(c.length)L=c}
+ if(L.length){if(alts.length&&!L.some(s=>s.p==p)){const r=alt(m,true);if(r)return r}
+  return{h:best(L,s=>(s.r.match(/^(HHD|HH|D|H|R|U)EC/)[1]==t?4:2)+(s.r.startsWith(t+'ECR')?1:0)+pref(s)),how:'number first, letters before the number ignored'}}
+ return alt(m,false)}
+function forms(kav,SR){const B=[kav];const m=kav.match(/^TLM_[^_]+_(.+)$/i);if(m)B.push(m[1]);
+ const F=[];B.forEach(b=>{let a=b;for(const [re,y] of SR.aliasRe)a=a.replace(re,y);if(a!==b)F.push(a);F.push(b)});
+ const out=F.slice();for(const re of SR.ignoreRe)for(const f of F){const g=f.replace(re,'');if(g!==f&&g)out.push(g)}
+ if(SR.ignoreRe.length>1)for(const f of F){const g=SR.ignoreRe.reduce((a,re)=>a.replace(re,''),f);if(g!==f&&g)out.push(g)}
+ return[...new Set(out)]}
+function resolveForm(ctx,kav,f,SR){
+ let h=lookup(ctx,f);if(h.length)return pick(kav,h,'same name');
+ for(const r of BI.rules){if(!r.re.test(f))continue;for(const c of r.c){h=lookup(ctx,f.replace(r.re,c));if(h.length)return pick(kav,h,'name rule')}}
+ const ck=coreKey(f);if(ck&&ctx.core.has(ck))return pick(kav,ctx.core.get(ck),'ignoring letters after ECR/TPR');
+ const r=numberFirst(ctx,f,SR);if(r)return pick(kav,r.h,r.how);
+ return null}
+function resolveName(ctx,kav,SR){const key=SR.key+'\u0001'+kav;if(ctx.rc.has(key))return ctx.rc.get(key);let out=null;
+ if(BI.skips.some(r=>r.test(kav))||SR.skip.some(t=>kav.toUpperCase().startsWith(t)))out={st:'skip',val:'',how:'skipped'};
+ else{for(const f of forms(kav,SR)){const r=resolveForm(ctx,kav,f,SR);if(r){if(f!==kav)r.how+=' (searched as '+f+')';else if(r.how.startsWith('same name'))r.exact=true;out=r;break}}}
+ out=out||{st:'none',val:'',how:'no name fits'};ctx.rc.set(key,out);return out}
+
+// ---------- clock difference between the two logs ----------
+// every Kavach event is set against the railway events of the same kind within a minute; the differences pile up at the real clock difference
+// (relays that switch all the time count less, so busy track circuits do not hide the spike)
+function clockOffset(dl,ix){const bin=100,span=60000,h=new Map();let tot=0;
+ for(const ty of ['UP','DOWN']){const all=[];ix.map.forEach(e=>{for(const t of e[ty])all.push(t)});all.sort((a,b)=>a-b);
+  const g=dl.g[ty],step=Math.max(1,Math.floor(all.length/3000));
+  for(let i=0;i<all.length;i+=step){const t=all[i];for(let j=lbG(g,t-span);j<g.length&&g[j][0]<=t+span;j++){const b=Math.round((t-g[j][0])/bin),w=1/Math.sqrt(dl.map.get(g[j][1])[ty].length);h.set(b,(h.get(b)||0)+w);tot++}}}
+ if(!tot)return{off:0,sure:false};let best=0,bv=-1;h.forEach((v,b)=>{const w=v+(h.get(b-1)||0)+(h.get(b+1)||0);if(w>bv){bv=w;best=b}});
+ // a real clock difference is a sharp spike: compare it with the level 3 to 10 s either side
+ const w3=b=>(h.get(b-1)||0)+(h.get(b)||0)+(h.get(b+1)||0);let side=0,k=0;for(let d=30;d<=100;d+=3){side+=w3(best-d)+w3(best+d);k+=2}side/=k;
+ const ratio=bv/Math.max(1e-9,side),sure=tot>=200&&ratio>=2;
+ // the logs often differ by under a second because one keeps whole seconds; only a clear, larger difference is corrected
+ return{off:sure&&Math.abs(best*bin)>=1000?best*bin:0,found:best*bin,sure,ratio:Math.round(ratio*10)/10}}
+
+// ---------- compare: choose the best railway relay for pickup and for drop of one Kavach relay ----------
+function prep(S,cfg){
+ const dl=S.dl,ix=S.ix,tpl=S.tpl,ctx=S.ctx,SR=parseSimple(cfg.simple);
+ const lim=cfg.lim>=0?cfg.lim:2,pct=Math.min(100,Math.max(1,cfg.pct||70))/100,tol=Math.max(lim,0.5)*1000,limMs=lim*1000;
+ const off=cfg.off!==''&&cfg.off!=null&&isFinite(+cfg.off)?Math.round(+cfg.off*1000):(S.offAuto?S.offAuto.off:0);
+ // times are compared on the railway clock: Kavach times are moved by the clock difference
+ const win=[Math.max(dl.min,ix.min-off),Math.min(dl.max,ix.max-off)];
+ const ixRes=n=>{const e=ix.map.get(n);if(e)return e;const r=ix.by.get(rnorm(n));return r?r.e:null};
+ const dlRes=n=>{const e=dl.map.get(n);if(e)return{name:n,e};const r=dl.by.get(rnorm(n));return r?{name:r.n,e:r.e}:null};
+ const fam=n=>{let f=ctx.fam.get(n);if(f===undefined){f=famDL(n);ctx.fam.set(n,f)}return f};
+ const evalPair=(kw,rs)=>{if(!kw.length||!rs||!rs.length)return null;
+  const P=new Array(kw.length);let ok=0;const a=new Float64Array(kw.length);
+  for(let i=0;i<kw.length;i++){const tk=kw[i],tr=nearest(rs,tk),d=(tk-tr)/1000;P[i]={tk,tr,d};a[i]=Math.abs(d);if(a[i]<=lim)ok++}
+  a.sort();return{P,n:P.length,ok,share:ok/P.length,med:a[a.length>>1]}};
+ // share of the railway relay's events (inside the common period) that have a Kavach event close by
+ const precision=(kw,rs)=>{const i0=lb(rs,win[0]),i1=lb(rs,win[1]+1);if(i1<=i0)return 0;let c=0;for(let i=i0;i<i1;i++)if(Math.abs(nearest(kw,rs[i])-rs[i])<=tol)c++;return c/(i1-i0)};
+ const scan=(kw,ty,inv)=>{const g=dl.g[inv?OPP[ty]:ty],cnt=new Map(),step=Math.max(1,Math.ceil(kw.length/400));
+  for(let i=0;i<kw.length;i+=step){const t=kw[i],seen=new Set();for(let j=lbG(g,t-tol);j<g.length&&g[j][0]<=t+tol;j++)seen.add(g[j][1]);for(const nm of seen)cnt.set(nm,(cnt.get(nm)||0)+1)}
+  const need=Math.min(2,kw.length);return[...cnt].filter(([nm,h])=>h>=need&&!COPY.test(nm)).sort((a,b)=>b[1]-a[1]||busy(a[0],ty,inv)-busy(b[0],ty,inv)).slice(0,15).map(([nm])=>nm)};
+ // on equal hits a relay that switches less often is the more telling match
+ const busy=(nm,ty,inv)=>{const e=dl.map.get(nm);return e?e[inv?OPP[ty]:ty].length:1e9};
+ const mk=(kav,name,inv,ev,kw,e,ty,src)=>{const rs=e[inv?OPP[ty]:ty],nums=kav.match(/\d+/g)||[],co=coNum(kav),nn=co?(coRe(co).test(name)?1:0):nums.some(x=>new RegExp('(^|\\D)'+x+'(\\D|$)').test(name))?1:0;
+  return{name,inv,ev,src,share:ev.share,eff:ev.share-(inv?0.2:0),prec:precision(kw,rs),num:nn,tot:rs.length,stn:e.stn}};
+ const better=(a,b)=>!b||(a.eff!==b.eff?a.eff>b.eff:a.prec!==b.prec?a.prec>b.prec:a.num!==b.num?a.num>b.num:a.tot<b.tot);
+ const one=kav=>{const rows=[];
+  const mr=resolveName(ctx,kav,SR);
+  if(mr.st=='skip')return{mr,rows};
+  const K=ixRes(kav),pre=tpl.pre.get(kav.toUpperCase()),kf=famK(kav),sameFam=n=>!kf||fam(n)===kf;
+  const nameCands=[];
+  if(cfg.keep&&pre&&dlRes(pre))nameCands.push(dlRes(pre).name);
+  (mr.st=='ok'?[mr.val]:mr.st=='multi'?mr.opts:[]).forEach(n=>{if(!nameCands.includes(n)&&(mr.exact||sameFam(n)))nameCands.push(n)});
+  const fixed=!!(mr.exact||(cfg.keep&&pre&&dlRes(pre)));
+  if(!K){rows.push({kav,type:'',rail:nameCands[0]||'',stn:'UNSPECIFIED',n:0,ok:0,res:'CHECK',err:'Kavach relay not in the IXL file',by:'',sug:[],nameRel:nameCands[0]||'',how:mr.how});return{mr,rows}}
+  const KW={};for(const ty of ['UP','DOWN']){const all=K[ty];KW[ty]=all.slice(lb(all,win[0]+off),lb(all,win[1]+off+1));if(off)KW[ty]=KW[ty].map(t=>t-off)}
+  // search by time looks at pickup and drop together: the right railway relay follows the Kavach relay on both,
+  // while a relay that only happens to switch at the same moment as one of them (route, lamp and copy relays) does not
+  let joint=null;
+  const jointOpts=()=>{if(joint)return joint;const cand=new Set();
+   for(const ty of ['UP','DOWN'])if(KW[ty].length)for(const inv of [false,true]){if(inv&&!cfg.inv)continue;for(const nm of scan(KW[ty],ty,inv))if(sameFam(nm))cand.add(nm+'\u0001'+(inv?1:0))}
+   joint=[];for(const c of cand){const [nm,iv]=c.split('\u0001'),inv=iv==='1',r=dlRes(nm);if(!r)continue;const per={};let ok=0,n=0,pr=0,k=0;
+    for(const ty of ['UP','DOWN']){if(!KW[ty].length)continue;const ev=evalPair(KW[ty],r.e[inv?OPP[ty]:ty]);n+=KW[ty].length;if(!ev)continue;const o=mk(kav,r.name,inv,ev,KW[ty],r.e,ty,'time');per[ty]=o;ok+=ev.ok;pr+=o.prec;k++}
+    if(!k)continue;const any=per.UP||per.DOWN;joint.push({per,js:ok/n,jeff:ok/n-(inv?0.2:0),jprec:pr/k,num:any.num,tot:any.tot})}
+   joint.sort((a,b)=>b.jeff-a.jeff||b.jprec-a.jprec||b.num-a.num||a.tot-b.tot);
+   // calling-on: a relay with the same C number that switches with it comes first
+   if(coNum(kav)){const c=joint.filter(j=>j.num&&j.js>=0.5);if(c.length)joint=[...c,...joint.filter(j=>!c.includes(j))]}
+   return joint};
+  for(const ty of ['UP','DOWN']){
+   const kw=KW[ty],man=cfg.ov.get(kav.toUpperCase()+'|'+ty)||cfg.ov.get(kav.toUpperCase()+'|');
+   const base={kav,type:ty,stn:'UNSPECIFIED',n:kw.length,ok:0,sug:[],nameRel:nameCands[0]||'',how:mr.how,by:''};
+   if(!kw.length){rows.push({...base,rail:nameCands[0]||'',res:'CHECK',err:'Missing event'});continue}
+   const cands=man?[man]:nameCands,nameOpts=[];
+   for(const c of cands){const r=dlRes(c);if(!r)continue;for(const inv of [false,true]){if(inv&&!cfg.inv)continue;const ev=evalPair(kw,r.e[inv?OPP[ty]:ty]);if(ev)nameOpts.push(mk(kav,r.name,inv,ev,kw,r.e,ty,man?'manual':(pre&&r.name===pre&&cfg.keep?'template':'name')))}}
+   const bestName=nameOpts.reduce((b,o)=>better(o,b)?o:b,null);
+   let timeOpts=[],bestTime=null;
+   if(!man&&!(bestName&&bestName.share>=pct)){
+    timeOpts=jointOpts().map(j=>j.per[ty]).filter(o=>o&&!nameOpts.some(x=>x.name===o.name&&x.inv===o.inv));bestTime=timeOpts[0]||null}
+   let ch=null;
+   if(bestName&&bestName.share>=pct)ch=bestName;
+   else if(!fixed&&cfg.auto&&bestTime&&bestTime.share>=pct&&bestTime.prec>=0.5&&(!bestName||bestTime.share>=bestName.share+0.1))ch=bestTime;
+   else ch=bestName||(!fixed&&cfg.auto&&bestTime&&bestTime.share>=0.5&&bestTime.prec>=0.5?bestTime:null);
+   const sug=timeOpts.filter(o=>o!==ch&&o.share>=0.5).slice(0,3).map(o=>({name:o.name,inv:o.inv,ok:o.ev.ok,n:o.ev.n}));
+   if(!ch){rows.push({...base,rail:'',res:'CHECK',err:'No matching relay found',sug});continue}
+   const P=ch.ev.P,so=P.slice().sort((a,b)=>Math.abs(a.d)-Math.abs(b.d));
+   const rep=cfg.rep=='first'?P.reduce((a,b)=>b.tk<a.tk?b:a):cfg.rep=='worst'?so[so.length-1]:cfg.rep=='best'?so[0]:so[(so.length-1)>>1];
+   // a relay found by time from one or two events may be a coincidence: shown, but to be checked
+   const few=ch.src=='time'&&ch.ev.n<3,res=ch.share>=pct&&!few?'PASS':'CHECK';
+   rows.push({...base,rail:ch.name,inv:ch.inv,stn:ch.stn||'UNSPECIFIED',tr:rep.tr,tk:rep.tk+off,off,d:rep.d,n:ch.ev.n,ok:ch.ev.ok,res,err:few?`Only ${ch.ev.n} event${ch.ev.n>1?'s':''}: too few to be sure by time`:'',P,
+    prec:ch.prec,tot:ch.tot,nameShare:bestName?bestName.share:null,nameN:bestName?bestName.ev.n:0,by:ch.src=='time'?'time':ch.src=='manual'?'manual':ch.src=='template'?'template':(mr.exact?'exact name':'name')+(res=='PASS'?'':', does not fit'),sug})}
+  return{mr,rows}};
+ return{one,win,SR,lim,off,ok:win[0]<win[1]}}
+
+// the whole comparison, in small steps so the page stays responsive; each Kavach relay's result is kept and only redone when its inputs change
+async function analyse(S,cfg,progress,isStale){
+ if(!S.offAuto)S.offAuto=clockOffset(S.dl,S.ix);
+ const p=prep(S,cfg),out={rows:[],win:p.win,srerr:p.SR.errs,ok:p.ok,off:p.off,auto:S.offAuto};if(!p.ok)return out;
+ const sig=JSON.stringify([cfg.lim,cfg.pct,cfg.rep,cfg.auto,cfg.inv,cfg.keep,cfg.simple,p.off]);
+ if(S.cacheSig!==sig){S.cache=new Map();S.cacheSig=sig}
+ const kavs=S.tpl.kav;let t0=performance.now();
+ for(let i=0;i<kavs.length;i++){const kav=kavs[i],ovk=(cfg.ov.get(kav.toUpperCase()+'|UP')||'')+'|'+(cfg.ov.get(kav.toUpperCase()+'|DOWN')||'')+'|'+(cfg.ov.get(kav.toUpperCase()+'|')||'');
+  let c=S.cache.get(kav);if(!c||c.ovk!==ovk){c={ovk,...p.one(kav)};S.cache.set(kav,c)}
+  for(const r of c.rows)out.rows.push(r);
+  if(performance.now()-t0>40){progress&&progress(i+1,kavs.length);await new Promise(r=>setTimeout(r,0));if(isStale&&isStale())return null;t0=performance.now()}}
+ return out}
+
+function matchNames(S,cfg){
+ const SR=parseSimple(cfg.simple),rows=[],ctx=S.ctx;
+ const real=n=>ctx.all.has(n)?n:(ctx.by.get(rnorm(n))||[])[0]||'';
+ for(const kav of S.tpl.kav){
+  const man=cfg.nov.get(kav.toUpperCase());
+  if(man!==undefined){rows.push({kav,st:'manual',val:man,found:!!real(man),how:'typed by you',opts:[]});continue}
+  const pre=S.tpl.pre.get(kav.toUpperCase());
+  if(cfg.keep&&pre&&real(pre)){rows.push({kav,st:'template',val:real(pre),found:true,how:'already in the template',opts:[]});continue}
+  const r=resolveName(ctx,kav,SR);
+  rows.push({kav,st:r.st,val:r.val||'',found:true,how:r.how,opts:r.opts||[]})}
+ return{rows,srerr:SR.errs}}
+const csvq=s=>/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+function namesCSV(rows){return'\uFEFF'+['Railway Relay,Kavach Relay',...rows.map(r=>csvq(r.val||'')+','+csvq(r.kav))].join('\r\n')+'\r\n'}
+function pairsCSV(rows,kavList){const pk={};
+ rows.forEach(r=>{if(!r.rail)return;const p=pk[r.kav]||(pk[r.kav]={});p[r.type||'UP']=r.rail});
+ return'\uFEFF'+['Railway Relay,Kavach Relay',...kavList.map(k=>{const p=pk[k]||{};return csvq(p.UP||p.DOWN||'')+','+csvq(k)})].join('\r\n')+'\r\n'}
+
+// ---------- a small .xlsx writer (no library needed) ----------
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zipStore(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+ for(const [name,str] of files){const nb=enc.encode(name),data=enc.encode(str),crc=crc32(data),h=new DataView(new ArrayBuffer(30));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,nb.length,true);
+  parts.push(new Uint8Array(h.buffer),nb,data);
+  const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);
+  cen.push(new Uint8Array(c.buffer),nb);off+=30+nb.length+data.length}
+ const csz=cen.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,csz,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function xlsx(sheets){const x=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+ const col=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-1-m)/26}return s};
+ // a cell is a number, a string (several lines are wrapped) or {b:text} for bold
+ const txt=v=>v&&typeof v=='object'?String(v.b??v.h??''):String(v??''),lw=v=>Math.max(...txt(v).split('\n').map(l=>l.length));
+ const sheetXml=a=>{if(!a.length)a=[['']];const nc=Math.max(1,...a.map(r=>r.length)),w=[...Array(nc)].map((_,i)=>Math.min(60,Math.max(12,...a.slice(0,300).map(r=>r.length>1||nc==1?lw(r[i]):0))));
+  const rows=a.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>v===''||v==null?'':typeof v=='number'&&isFinite(v)?`<c r="${col(ci)}${ri+1}"><v>${v}</v></c>`:`<c r="${col(ci)}${ri+1}" t="inlineStr"${v&&typeof v=='object'&&v.h!=null?' s="3"':ri==0||typeof v=='object'?' s="1"':txt(v).includes('\n')?' s="2"':''}><is><t xml:space="preserve">${x(txt(v))}</t></is></c>`).join('')}</row>`).join('');
+  return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${w.map((v,i)=>`<col min="${i+1}" max="${i+1}" width="${v}" customWidth="1"/>`).join('')}</cols><sheetData>${rows}</sheetData></worksheet>`};
+ const f=[['[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+  ['_rels/.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+  ['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map(([n],i)=>`<sheet name="${x(n).slice(0,31)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+  ['xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+  ['xl/styles.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="12"/><color rgb="FF1F4E79"/><name val="Calibri"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F4E79"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDDEBF7"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="0" fontId="2" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+  ...sheets.map(([,a],i)=>[`xl/worksheets/sheet${i+1}.xml`,sheetXml(a)])];
+ return zipStore(f)}
+if(typeof window!='undefined')window.svXlsx=xlsx;
+if(typeof module!='undefined'&&module.exports){module.exports={resolveName,clockOffset,buildDL,buildIX,buildTpl,classify,makeCtx,analyse,matchNames,parseSimple,DEFAULT_SIMPLE,xlsx,iso};return}
+
+// ===== screen =====
+const $r=s=>document.getElementById(s);
+const S={ix:null,dl:null,tpl:null,ctx:null,out:null,nout:null,filter:'all',q:'',nfilter:'all',nq:'',raw:{ix:[],dl:[],tpl:null}};
+const KEY='relayMatcher.v2';
+const DEF={lim:2,pct:70,rep:'median',auto:true,inv:true,keep:true,off:'',simple:DEFAULT_SIMPLE};
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const cfg=Object.assign({},DEF,saved);cfg.ov=new Map();cfg.nov=new Map();
+function fillSettings(){$r('rm-lim').value=cfg.lim;$r('rm-pct').value=cfg.pct;$r('rm-rep').value=cfg.rep;$r('rm-auto').checked=cfg.auto;$r('rm-inv').checked=cfg.inv;$r('rm-keep').checked=cfg.keep;$r('rm-off').value=cfg.off??'';$r('rm-simple').value=cfg.simple}
+function readSettings(){const n=(id,d)=>{const v=parseFloat($r(id).value);return isFinite(v)?v:d};
+ cfg.lim=Math.max(0,n('rm-lim',2));cfg.pct=Math.min(100,Math.max(1,n('rm-pct',70)));cfg.rep=$r('rm-rep').value;cfg.auto=$r('rm-auto').checked;cfg.inv=$r('rm-inv').checked;cfg.keep=$r('rm-keep').checked;cfg.off=$r('rm-off').value.trim();cfg.simple=$r('rm-simple').value;
+ try{localStorage.setItem(KEY,JSON.stringify({lim:cfg.lim,pct:cfg.pct,rep:cfg.rep,auto:cfg.auto,inv:cfg.inv,keep:cfg.keep,off:cfg.off,simple:cfg.simple}))}catch(e){}}
+const say=(t,bad)=>{const m=$r('rm-msg');m.textContent=t;m.className=bad?'err':'note'};
+
+// ---------- files: read with the app's own fast .xls/.xlsx/.csv reader ----------
+async function loadFile(file){
+ try{const sheets=await readFile(file);const sh=sheets.find(s=>s.rows.length>1&&classify(s.rows))||sheets[0];const rows=sh?sh.rows:[];
+  const kind=classify(rows);if(!kind)throw new Error('no SIGNAL NAME, Relay Name or Kavach Relay column found');
+  if(kind=='tpl')S.raw.tpl={rows,file:file.name};else S.raw[kind].push({rows,file:file.name});return kind}
+ catch(e){say('Could not read '+file.name+': '+e.message,true);return null}}
+async function takeFiles(list){
+ const files=[...list];if(!files.length)return;const got=new Set();
+ for(let i=0;i<files.length;i++){say(`Reading ${files[i].name} (${i+1} of ${files.length})…`);await new Promise(r=>setTimeout(r,0));const k=await loadFile(files[i]);if(k)got.add(k)}
+ if(got.has('dl')){S.dl=buildDL(S.raw.dl);S.ctx=makeCtx([...S.dl.map.keys()]);S.cache=null;S.offAuto=null}
+ if(got.has('ix')){S.ix=buildIX(S.raw.ix);S.cache=null;S.offAuto=null}
+ if(got.has('tpl'))S.tpl=buildTpl(S.raw.tpl.rows,S.raw.tpl.file);
+ say('');chips();schedule()}
+function chips(){
+ const cmp=true;
+ const it=[['tpl','Template','CSV or Excel with the Kavach Relay column',S.tpl&&`${S.tpl.file} · ${S.tpl.kav.length} Kavach relays`],
+  ['dl','DL report','Digital logger with Signal Name, Status, Time (several files are joined)',S.dl&&`${S.dl.file} · ${S.dl.map.size} signals, ${S.dl.n.toLocaleString()} pickups and drops`],
+  ['ix','IXL file','Interlocking log with Relay Name and Status. Optional: add it to also compare pickup and drop times',S.ix&&`${S.ix.file} · ${S.ix.map.size} relays, ${S.ix.n.toLocaleString()} pickups and drops${S.ix.img?`, ${S.ix.img.toLocaleString()} true-value rows left out`:''}`]];
+ $r('rm-chips').innerHTML=it.map(([k,t,h,d])=>`<li class="rchip ${d?'on':''} ${(!cmp&&k=='ix'&&!d)?'opt':''}"><span class="mark" aria-hidden="true">${d?'✓':''}</span><div><b>${t}</b><small>${esc(d||h)}</small></div>${d?`<button type="button" class="x" data-clear="${k}" aria-label="Remove ${t}">×</button>`:''}</li>`).join('')}
+
+// ---------- run ----------
+let timer,runId=0;
+function schedule(){clearTimeout(timer);timer=setTimeout(run,40)}
+async function run(){
+ readSettings();const id=++runId;
+ const miss=['tpl','dl'].filter(k=>!S[k]).map(k=>({tpl:'the template',dl:'the DL report'}[k]));
+ if(miss.length){S.nout=null;S.out=null;modes();say(miss.length==2?'Add the template and the DL report to start. Add the IXL file too to compare pickup and drop times.':'Still needed: '+miss.join(', ')+'.');return}
+ // names first (instant), then the time comparison when the IXL file is there
+ S.nout=matchNames(S,cfg);renderNames();
+ if(!S.ix){S.out=null;modes();say('Names matched. Add the IXL file to also compare pickup and drop times.');return}
+ say('Comparing…');const t=performance.now();
+ try{const o=await analyse(S,cfg,(i,n)=>{if(id===runId)say(`Comparing ${i} of ${n} Kavach relays…`)},()=>id!==runId);if(!o||id!==runId)return;
+  S.out=o;render();say(`Done in ${((performance.now()-t)/1000).toFixed(1)} s.`)}catch(e){say('Something went wrong: '+e.message,true)}}
+function modes(){$r('rm-nameOut').hidden=!S.nout;$r('rm-out').hidden=!S.out}
+function renderNames(){
+ modes();const o=S.nout;if(!o)return;
+ const c={all:o.rows.length,ok:0,multi:0,none:0,skip:0};o.rows.forEach(r=>{if(r.val)c.ok++;else if(r.st=='multi')c.multi++;else if(r.st=='skip')c.skip++;else c.none++});
+ $r('rm-nsummary').innerHTML=[['Kavach relays',c.all,''],['Matched',c.ok,'ok'],['Several names fit',c.multi,c.multi?'warn':''],['No name fits',c.none,c.none?'bad':''],['Skipped',c.skip,'']].map(([l,v,k])=>`<div class="fig ${k=='bad'||k=='warn'?'bad':''}"><b>${v}</b><span>${l}</span></div>`).join('');
+ const F=[['all','All',c.all],['ok','Matched',c.ok],['multi','Several fit',c.multi],['none','No name',c.none],['skip','Skipped',c.skip]];
+ $r('rm-nfilters').innerHTML=F.map(([k,l,n])=>`<button type="button" class="pill${S.nfilter==k?' on':''}" data-nf="${k}" aria-pressed="${S.nfilter==k}"><b>${n}</b>${l}</button>`).join('');
+ const q=S.nq.trim().toUpperCase(),kind=r=>r.val?'ok':r.st=='multi'?'multi':r.st=='skip'?'skip':'none';
+ const show=o.rows.filter(r=>(S.nfilter=='all'||kind(r)==S.nfilter)&&(!q||(r.kav+' '+r.val).toUpperCase().includes(q)));
+ $r('rm-ntbody').innerHTML=show.slice(0,2000).map(r=>{
+  const k=kind(r),opts=(r.opts||[]).slice(0,6).map(n=>`<button type="button" class="chip nuse" data-k="${esc(r.kav)}" data-r="${esc(n)}">Use ${esc(n)}</button>`).join(' ');
+  const how=`<span class="tag ${k=='multi'||k=='none'?'n':''}">${esc(k=='none'?'no name fits':k=='skip'?'skipped':r.how)}</span>`+(r.found===false?' <span class="tag m">not in the DL report</span>':'');
+  return `<tr class="${k=='ok'?'pass':k=='none'||k=='multi'?'check':''}"><td class="m">${esc(r.kav)}</td><td><input type="text" class="rel nrel" list="rm-names" value="${esc(r.val)}" data-k="${esc(r.kav)}" aria-label="Railway relay for ${esc(r.kav)}" spellcheck="false"></td><td>${how}</td><td>${opts}</td></tr>`}).join('');
+ $r('rm-nmore').textContent=show.length>2000?`Showing the first 2000 of ${show.length} lines. Use the search box or a filter to narrow them. The download has every line.`:(show.length?'':'No lines to show.');
+ fillNames()}
+function fillNames(){const d=$r('rm-names');if(S.ctx&&d.dataset.n!=String(S.ctx.names.length)){d.innerHTML=S.ctx.names.slice(0,8000).map(n=>`<option value="${esc(n)}">`).join('');d.dataset.n=S.ctx.names.length}}
+
+// ---------- results ----------
+const lab=t=>t=='UP'?'Pickup':t=='DOWN'?'Drop':'';
+const f3=x=>x==null?'':String(Math.round(x*1000)/1000);
+const fmt=ms=>ms?iso(ms).replace('T',' '):'';
+function stats(rows){const s={all:rows.length,pass:0,check:0,time:0,none:0};for(const r of rows){if(r.res=='PASS')s.pass++;else s.check++;if(r.by=='time')s.time++;if(!r.rail)s.none++}return s}
+function render(){
+ const o=S.out;modes();if(!o)return;
+ if(!o.ok){$r('rm-summary').innerHTML='';$r('rm-tbody').innerHTML='';$r('rm-tools').hidden=true;$r('rm-window').textContent='The DL report and the IXL file do not cover the same time, so there is nothing to compare.';return}
+ $r('rm-tools').hidden=false;
+ const st=stats(o.rows);
+ $r('rm-summary').innerHTML=[['Lines',st.all,''],['Pass',st.pass,''],['Check',st.check,st.check?'bad':''],['Relay found by time',st.time,''],['No relay found',st.none,st.none?'bad':'']].map(([l,v,c])=>`<div class="fig ${c}"><b>${v.toLocaleString()}</b><span>${l}</span></div>`).join('');
+ const d=ms=>new Date(ms).toISOString().slice(0,16).replace('T',' ');
+ $r('rm-window').textContent=`Compared the period both files cover: ${d(o.win[0])} to ${d(o.win[1])}. A line passes when at least ${cfg.pct}% of its events are within ${cfg.lim} s.`+(o.off?` Clock difference ${o.off>0?'+':''}${(o.off/1000).toFixed(1)} s (Kavach minus railway) ${cfg.off!==''?'set by you':'found automatically'} and corrected; Diff shows what is left after that.`:o.auto&&o.auto.sure?` Clocks agree within a second.`:'')+(o.srerr.length?'  '+o.srerr.join(' '):'');
+ const F=[['all','All'],['pass','Pass'],['check','Check'],['time','Found by time'],['none','No relay']];
+ $r('rm-filters').innerHTML=F.map(([k,l])=>`<button type="button" class="pill${S.filter==k?' on':''}" data-f="${k}" aria-pressed="${S.filter==k}"><b>${st[k].toLocaleString()}</b>${l}</button>`).join('');
+ const q=S.q.trim().toUpperCase();
+ const show=o.rows.filter(r=>(S.filter=='all'||(S.filter=='pass'?r.res=='PASS':S.filter=='check'?r.res=='CHECK':S.filter=='time'?r.by=='time':!r.rail))&&(!q||(r.kav+' '+r.rail).toUpperCase().includes(q)));
+ const cap=1500;
+ $r('rm-tbody').innerHTML=show.slice(0,cap).map(r=>{
+  const ev=r.type?`${lab(r.type)}${r.inv?` <span class="tag">railway ${r.type=='UP'?'drop':'pickup'}</span>`:''}`:'';
+  const sug=(r.sug||[]).map(s=>`<button type="button" class="chip use" data-k="${esc(r.kav)}" data-t="${r.type}" data-r="${esc(s.name)}">Use ${esc(s.name)}</button><span class="note"> ${s.ok} of ${s.n} at the same time${s.inv?', opposite event':''}</span>`).join('<br>');
+  const by=r.by?`<span class="tag ${r.by.startsWith('time')?'n':''}">${esc(r.by)}</span>`:'';
+  const note=[r.err?`<span class="tag m">${esc(r.err)}</span>`:'',by,r.by=='time'&&r.nameRel?`<span class="note">name match was ${esc(r.nameRel)}${r.nameShare!=null?' ('+Math.round(r.nameShare*100)+'% inside)':''}</span>`:'',sug].filter(Boolean).join('<br>');
+  return `<tr class="${r.res.toLowerCase()}"><td class="m">${esc(r.kav)}</td><td>${ev}</td><td><input type="text" class="rel" list="rm-names" value="${esc(r.rail)}" data-k="${esc(r.kav)}" data-t="${r.type}" aria-label="Railway relay for ${esc(r.kav)} ${lab(r.type)}" spellcheck="false"></td><td class="m">${fmt(r.tr)}</td><td class="m">${fmt(r.tk)}</td><td class="n">${f3(r.d)}</td><td class="n">${r.n?r.ok+' of '+r.n:''}</td><td><span class="res ${r.res.toLowerCase()}">${r.res}</span></td><td>${note}</td></tr>`}).join('');
+ $r('rm-more').textContent=show.length>cap?`Showing the first ${cap} of ${show.length} lines. Use the search box or a filter to narrow them. The download has every line.`:(show.length?'':'No lines to show.');
+ fillNames()}
+
+// ---------- final file ----------
+function book(o){
+ const tm=ms=>iso(ms).slice(11),now=tm(Date.now()).slice(0,8); // times only, no dates
+ const H=['SAVED AT','STATION','RAILWAY RELAY','KAVACH RELAY','EVENT','RAILWAY TIME','KAVACH TIME','SIGNED DIFFERENCE (SECONDS)','RESULT','ERROR COLUMN','RAILWAY IMPORT ID','KAVACH IMPORT ID','FOUND BY','NAME MATCH','RAILWAY EVENT USED','EVENTS COMPARED','EVENTS INSIDE LIMIT','OTHER RELAYS AT THE SAME TIME'];
+ const A=o.rows.map(r=>[now,r.stn||'UNSPECIFIED',r.rail,r.kav,r.type,r.tr?tm(r.tr):'',r.tk?tm(r.tk):'',r.d==null?'':Math.round(r.d*1000)/1000,r.res,r.err||'',S.dl.file,S.ix.file,r.by,r.nameRel||'',r.type?(r.inv?(r.type=='UP'?'drop':'pickup'):(r.type=='UP'?'pickup':'drop')):'',r.n,r.ok,(r.sug||[]).map(s=>`${s.name} (${s.ok} of ${s.n})`).join('; ')]);
+ const E=[['RAILWAY RELAY','KAVACH RELAY','EVENT','RAILWAY TIME','KAVACH TIME','SIGNED DIFFERENCE (SECONDS)','RESULT','RAILWAY EVENT USED']];
+ for(const r of o.rows){if(!r.P)continue;const used=r.inv?(r.type=='UP'?'drop':'pickup'):(r.type=='UP'?'pickup':'drop');for(const p of r.P){if(E.length>250000)break;E.push([r.rail,r.kav,r.type,tm(p.tr),tm(p.tk+(r.off||0)),Math.round(p.d*1000)/1000,Math.abs(p.d)<=cfg.lim?'PASS':'CHECK',used])}}
+ const G=[['KAVACH RELAY','EVENT','CURRENT RAILWAY RELAY','OTHER RELAY AT THE SAME TIME','EVENTS AT THE SAME TIME','EVENTS CHECKED']];
+ o.rows.forEach(r=>(r.sug||[]).forEach(s=>G.push([r.kav,r.type,r.rail,s.name,s.ok,s.n])));
+ return xlsx([['ComparisonHistory',[H,...A]],['All events',E],['Suggestions',G]])}
+// inside the Claude artifact a page may only download through its "downloads" save step; elsewhere a normal link download
+let DLS=null;if(window.claude?.use)window.claude.use('downloads').then(d=>DLS=d).catch(()=>{});
+async function save(name,blob){if(DLS){try{await DLS.save({filename:name,data:blob});return true}catch(e){say(e&&e.code==='declined'?'Not saved: the save was cancelled.':'Could not save '+name+(e&&e.message?': '+e.message:'.'));return false}}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return true}
+const stem=()=>S.ix.file.split(',')[0].replace(/\.[^.]+$/,'');
+
+// ---------- wiring ----------
+fillSettings();chips();
+const inp=$r('rm-file'),dz=$r('rm-drop');
+inp.onchange=()=>{takeFiles(inp.files);inp.value=''};
+['dragenter','dragover'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.add('over')}));
+['dragleave','drop'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.remove('over');if(n=='drop'&&e.dataTransfer&&e.dataTransfer.files.length)takeFiles(e.dataTransfer.files)}));
+$r('rm-chips').onclick=e=>{const b=e.target.closest('[data-clear]');if(!b)return;const k=b.dataset.clear;S[k]=null;S.raw[k]=k=='tpl'?null:[];if(k=='dl')S.ctx=null;S.cache=null;S.offAuto=null;cfg.ov.clear();cfg.nov.clear();chips();run()};
+['rm-lim','rm-pct','rm-rep','rm-auto','rm-inv','rm-keep','rm-off'].forEach(i=>$r(i).onchange=()=>{cfg.ov.clear();cfg.nov.clear();schedule()});
+let rt;$r('rm-simple').oninput=()=>{clearTimeout(rt);rt=setTimeout(()=>{cfg.ov.clear();cfg.nov.clear();schedule()},500)};
+$r('rm-reset').onclick=()=>{$r('rm-simple').value=DEFAULT_SIMPLE;cfg.ov.clear();cfg.nov.clear();schedule()};
+$r('rm-filters').onclick=e=>{const b=e.target.closest('[data-f]');if(b){S.filter=b.dataset.f;render()}};
+let qt;$r('rm-q').oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=$r('rm-q').value;render()},120)};
+// a manual change only redoes that one Kavach relay
+$r('rm-tbody').onclick=e=>{const b=e.target.closest('.use');if(b){cfg.ov.set(b.dataset.k.toUpperCase()+'|'+b.dataset.t,b.dataset.r);schedule()}};
+$r('rm-tbody').onchange=e=>{const i=e.target.closest('.rel');if(!i)return;const k=i.dataset.k.toUpperCase()+'|'+i.dataset.t;if(i.value.trim())cfg.ov.set(k,i.value.trim());else cfg.ov.delete(k);schedule()};
+$r('rm-dlx').onclick=()=>{if(!S.out||!S.out.ok)return;say('Building the Excel file…');setTimeout(async()=>{const n=stem()+'_final.xlsx';if(await save(n,book(S.out)))say('Saved '+n+'.')},20)};
+$r('rm-dlc').onclick=async()=>{if(!S.out||!S.out.ok)return;const n=S.tpl.file.replace(/\.[^.]+$/,'')+'_filled.csv';if(await save(n,new Blob([pairsCSV(S.out.rows,S.tpl.kav)],{type:'text/csv;charset=utf-8'})))say('Saved '+n+'. It lists the pickup relay for each Kavach relay; the .xlsx holds pickup and drop separately.')};
+$r('rm-nfilters').onclick=e=>{const b=e.target.closest('[data-nf]');if(b){S.nfilter=b.dataset.nf;renderNames()}};
+let nqt;$r('rm-nq').oninput=()=>{clearTimeout(nqt);nqt=setTimeout(()=>{S.nq=$r('rm-nq').value;renderNames()},120)};
+const setName=(k,v)=>{k=k.toUpperCase();cfg.nov.set(k,v);if(v)cfg.ov.set(k+'|',v);else cfg.ov.delete(k+'|');schedule()};
+$r('rm-ntbody').onclick=e=>{const b=e.target.closest('.nuse');if(b)setName(b.dataset.k,b.dataset.r)};
+$r('rm-ntbody').onchange=e=>{const i=e.target.closest('.nrel');if(i)setName(i.dataset.k,i.value.trim())};
+$r('rm-ndl').onclick=async()=>{if(!S.nout)return;const n=S.tpl.file.replace(/\.[^.]+$/,'')+'_filled.csv';if(await save(n,new Blob([namesCSV(S.nout.rows)],{type:'text/csv;charset=utf-8'})))say('Saved '+n+'.')};
+run();
+
+// ---------- switching between the modules ----------
+const MODS=[['sv','Signal logic verifier','Checks every route logic in the TOC against the IXL relay log. Files stay on your device.'],['rm','Relay matcher','Fills in the railway relay name for every Kavach relay from the DL report and, with the IXL log, compares their pickup and drop times. Files stay on your device.']];
+const setMod=m=>{const sv=m=='sv';document.querySelectorAll('.mod-sv').forEach(x=>x.classList.toggle('hidden',!sv));$r('rm').classList.toggle('hidden',sv);
+ document.querySelectorAll('#mods [data-mod]').forEach(b=>{const on=b.dataset.mod==m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ const d=MODS.find(x=>x[0]==m);$r('app-title').textContent=d[1];$r('app-lead').textContent=d[2];
+ try{localStorage.setItem('svModule',m)}catch(e){}};
+$r('mods').innerHTML=MODS.map(([k,l])=>`<button type="button" class="modb" data-mod="${k}">${l}</button>`).join('');
+$r('mods').onclick=e=>{const b=e.target.closest('[data-mod]');if(b)setMod(b.dataset.mod)};
+{const m=localStorage.getItem('svModule');setMod(m=='sv'||!m?'sv':'rm')}
+})();
 }
 </script></body></html>

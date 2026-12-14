@@ -13,7 +13,7 @@
 You can also open it inside the sheet: reload the sheet and use the **Signal verifier > Open verifier** menu.
 
 ## Using it
-- Load the TOC (.xls/.xlsx) as the logic sheet and the IXL relay log as the event data. Files are read in the browser and are not uploaded to Google.
+- Add the Kavach TOC (.xls/.xlsx) and the IXL relay logs. Files are read in the browser and are not uploaded to Google.
 - Click **Save results to Google Sheet** to write the `Problems` and `Routes` tabs and add one line to `Run history`.
 - Relay naming rules are stored on the `Naming rules` tab, so each TOC's spreadsheet keeps its own rules.
 
@@ -23,7 +23,7 @@ After you paste a new `Index.html` or `Code.gs`, use **Deploy > Manage deploymen
 ## Using a new TOC
 - The control table is found by its headers (Entry Signal, Exit Signal, Requires Points, Requires Track Ckt Up in Route, Aspect of Entry Signal), not by column position, so the sheet can be anywhere in the workbook.
 - After loading, open **Relays the app could not find**. Each line is a TOC condition with no matching relay in the log. Type the relay name (or click a suggestion), choose whether the condition is met when the relay is *picked up* or *dropped* (or *Ignore* if it is not a real condition), then press **Save and re-run**. Entries are kept per TOC on the `Manual relays` tab.
-- Routes with skipped conditions are never shown as fault-free: their movements are counted as "not fully verified".
+- Routes with skipped conditions are never shown as fault-free: their movements are counted as "Partly verified".
 
 ## Several stations and saved TOCs
 - Choose several TOC files at once (one per station) and all IXL log files of all stations at once. Stations are taken from the log's Station column, or from the file names (e.g. `STN_IXL_0001` and `P00000_STN_TOC`).

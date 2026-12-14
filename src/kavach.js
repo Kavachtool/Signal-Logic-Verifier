@@ -127,21 +127,21 @@ function verifyKavach(routes,events,opt){
     const ev=q.cands.map(li=>({li,u:unmet(routes[li])}));
     ev.sort((a,b)=>a.u.length-b.u.length||rsrUp(routes[b.li])-rsrUp(routes[a.li]));
     const best=ev[0],L=routes[best.li];L.clears++;L.pending=q.e.key;q.li=best.li;
-    const how=L.callon?`${L.clr} PickUp (calling-on off)`:`${L.clr} Drop (signal off)${aspect(L.sig)?', showing '+aspect(L.sig):''}`;
+    const how=L.callon?`${L.clr} PickUp (calling-on taken OFF)`:`${L.clr} Drop (signal taken OFF)${aspect(L.sig)?', showing '+aspect(L.sig):''}`;
     if(!best.u.length){L.timeline.push({key:q.e.key,time:q.e.time,ev:'Logic set',info:`${L.clr} ${L.callon?'PickUp':'Drop'}: every input correct`});L.sets++;(L.setLog||(L.setLog=[])).push(q.e.key);if(L.skipped.length)L.setsUnv++;return}
-    L.timeline.push({key:q.e.key,time:q.e.time,ev:'Signal off, logic NOT set',info:best.u.filter(u=>u.c.kind!=='route').map(u=>`${u.c.el} ${u.was==='DROP'?'Drop':u.was==='PICKUP'?'PickUp':u.was}`).join(', ')||'route relay down'});
-    L.viol++;viol.push({type:'Signal cleared',time:q.e.time,key:q.e.key,row:q.e.row,signal:L.entry,logic:`${L.entry} → ${L.exit}`,sno:L.sno,how,others:q.cands.length-1,vals:snap(L),unmet:[...best.u,...skippedTxt(L)],note:massN.get(q.e.key)>=4?`${massN.get(q.e.key)} signals went off in the same second: possibly a power, lamp or logger event rather than real route setting`:''})};
+    L.timeline.push({key:q.e.key,time:q.e.time,ev:'Signal taken OFF, route not set',info:best.u.filter(u=>u.c.kind!=='route').map(u=>`${u.c.el} ${u.was==='DROP'?'Drop':u.was==='PICKUP'?'PickUp':u.was}`).join(', ')||'route relay down'});
+    L.viol++;viol.push({type:'Signal OFF, route not set',time:q.e.time,key:q.e.key,row:q.e.row,signal:L.entry,logic:`${L.entry} → ${L.exit}`,sno:L.sno,how,others:q.cands.length-1,vals:snap(L),unmet:[...best.u,...skippedTxt(L)],note:massN.get(q.e.key)>=4?`${massN.get(q.e.key)} signals taken OFF in the same second: probable power supply, lamp or data logger event, not route setting`:''})};
   const trkN=new Map();for(const e of events){if(e.img)continue;if(byClr.has(e.el)&&byClr.get(e.el).some(li=>routes[li].offSt===e.st))massN.set(e.key,(massN.get(e.key)||0)+1);if(e.st==='DROP'&&byEntryTrk.has(e.el))trkN.set(e.key,(trkN.get(e.key)||0)+1)}
   const trackers=[];
   const finish=(tr,c,end)=>{trackers.splice(trackers.indexOf(tr),1);const L=routes[c.li],path=L.trk.join(' → '),e=tr.e;
-    const base={time:e.time,key:e.key,row:e.row,signal:L.entry,logic:`${L.entry} → ${L.exit}`,sno:L.sno,others:tr.cands.length-1,how:L.trk.length>1&&end?`Train ran ${path}, ${hms(e.time)} to ${hms(end.time)}`:`${e.el} Drop (train entered route)`};
-    if(!end){L.partial++;flick.push({...base,type:'Incomplete movement',how:`${e.el} Drop but the train did not reach ${L.trk.at(-1)}`,others:0,unmet:[],note:'Train stopped short of the exit signal.'});return}
+    const base={time:e.time,key:e.key,row:e.row,signal:L.entry,logic:`${L.entry} → ${L.exit}`,sno:L.sno,others:tr.cands.length-1,how:L.trk.length>1&&end?`Train ran ${path}, ${hms(e.time)} to ${hms(end.time)}`:`${e.el} Drop (movement entered route)`};
+    if(!end){L.partial++;flick.push({...base,type:'Incomplete run',how:`${e.el} Drop, movement did not reach ${L.trk.at(-1)}`,others:0,unmet:[],note:'Movement stopped short of the exit signal.'});return}
     L.moves++;
     if(!L.clr){L.movesUnv++;flick.push({...base,type:'Not verified',unmet:[{c:{text:`${L.callon?'Calling-on':'Signal'} ${L.entry} relay`},was:'not in log'},...skippedTxt(L)],note:'Signal has no relay in the log.'});return}
-    if(!c.ok&&c.dir==='unknown'){L.movesUnv++;flick.push({...base,type:'Not verified',vals:c.vals,unmet:[{c:{text:`Signal ${L.entry} cleared for this route`,el:L.clr,need:L.offSt,sig:true},was:'not cleared'},...c.u,...skippedTxt(L)],note:'One-track route, train direction unknown.'});return}
-    if(c.ok){if(L.skipped.length){L.movesUnv++;flick.push({...base,type:'Not fully verified',unmet:skippedTxt(L),note:'Route was set; these conditions are not in the log.'})}return}
-    L.viol++;L.timeline.push({key:e.key,time:e.time,ev:'Train moved, logic NOT set',info:base.how});
-    viol.push({...base,type:'Movement',vals:c.vals,unmet:[{c:{text:`${L.callon?'Calling-on':'Signal'} ${L.entry} cleared for this route`,el:L.clr,need:L.offSt,sig:true},was:'not cleared'},...c.u,...skippedTxt(L)],
+    if(!c.ok&&c.dir==='unknown'){L.movesUnv++;flick.push({...base,type:'Not verified',vals:c.vals,unmet:[{c:{text:`Signal ${L.entry} OFF for this route`,el:L.clr,need:L.offSt,sig:true},was:'not OFF'},...c.u,...skippedTxt(L)],note:'Single track circuit route: direction of movement unknown.'});return}
+    if(c.ok){if(L.skipped.length){L.movesUnv++;flick.push({...base,type:'Partly verified',unmet:skippedTxt(L),note:'Route was set; these conditions are not in the log.'})}return}
+    L.viol++;L.timeline.push({key:e.key,time:e.time,ev:'SOC: movement, route not set',info:base.how});
+    viol.push({...base,type:!L.rsr||c.u.some(u=>u.c.kind==='route')?'SOC':'Movement at signal ON',vals:c.vals,unmet:[{c:{text:`${L.callon?'Calling-on':'Signal'} ${L.entry} OFF for this route`,el:L.clr,need:L.offSt,sig:true},was:'not OFF'},...c.u,...skippedTxt(L)],
       note:(c.alsoNV&&c.alsoNV.length?`It may instead have been a move on ${c.alsoNV.join(', ')}, whose signal is not in the log. `:'')+(e.key-events[0].key<300000?'Within the first 5 minutes of the log, so earlier signal clearing may not be in the file.':(trkN.get(e.key)>=2?`${trkN.get(e.key)} routes' first tracks dropped in the same second: check for a power or logger event.`:''))})};
   // a track further along the route moves the train on (a skipped track is tolerated); reaching the last track before the exit signal completes it
   // when several routes fit: a route that was set wins, then the closest route whose signal is in the log; a route whose signal is not in the log is only mentioned
@@ -162,7 +162,7 @@ function verifyKavach(routes,events,opt){
         if(!inUse&&cands.length){
           for(const li of cands){const L=routes[li];if(L.pending!=null&&!off(L)&&L.redAt!=null&&e.key-L.redAt>pendMax)L.pending=null}
           const same=cands.flatMap(li=>routes[li].trk.slice(1).filter(t=>events.slice(Math.max(0,i-60),i+60).some(x=>x!==e&&x.key===e.key&&x.el===t&&x.st==="DROP")));
-          if(same.length){const L=routes[cands[0]];flick.push({type:'Track failure?',time:e.time,key:e.key,row:e.row,signal:L.entry,logic:`${L.entry} → ${L.exit}`,sno:L.sno,how:`${e.el} Drop together with ${[...new Set(same)].join(', ')}`,others:0,unmet:[],note:'Several tracks dropped in the same second.'})}
+          if(same.length){const L=routes[cands[0]];flick.push({type:'Suspected track failure',time:e.time,key:e.key,row:e.row,signal:L.entry,logic:`${L.entry} → ${L.exit}`,sno:L.sno,how:`${e.el} Drop together with ${[...new Set(same)].join(', ')}`,others:0,unmet:[],note:'Several tracks dropped in the same second.'})}
           else{ // start following the train from the entry signal towards the exit signal
             const tr={e,i,cands:cands.map(li=>{const L=routes[li],o=off(L),ok=!!L.clr&&(L.pending!=null||o);
               let dir='seq';if(L.trk.length===1){const b=(berth.get(sigKey(L.entry))||[]).filter(t=>t!==e.el);dir=!b.length?'unknown':b.some(t=>state.get(t)==='DROP'||(lastUp.get(t)!=null&&e.key-lastUp.get(t)<=120000))?'ok':'wrong'}
@@ -197,7 +197,7 @@ function verifyKavach(routes,events,opt){
     const prevSet=(L.setLog||[]).filter(k=>k<v.key).pop(),nextSet=(L.setLog||[]).find(k=>k>v.key);
     v.lastSet=prevSet!=null?fmtTime(prevSet):null;v.setAgain=nextSet!=null?fmtTime(nextSet):null;
     let gap=0,inputs=0;
-    for(const u of v.unmet){const c=u.c;if(!c.el||u.was==='not in log'||u.was==='not cleared')continue;
+    for(const u of v.unmet){const c=u.c;if(!c.el||u.was==='not in log'||u.was==='not OFF')continue;
       if(c.kind==='route'){u.secondary=true;continue}
       inputs++;const h=hist.get(c.el)||[];let since=null,back=null,rep=null;
       for(const x of h){if(x.key<=v.key){since=x.st!==c.need?(since??x.key):null;continue}if(x.st===c.need)back=x.key;else rep=x.key;break}
@@ -213,14 +213,14 @@ function verifyKavach(routes,events,opt){
     // when the logic stopped being set: the route relay drop after the last set, else the first input that went wrong
     const down=(L.downLog||[]).filter(k=>k<=v.key&&(prevSet==null||k>=prevSet)).pop(),wrong=v.unmet.filter(u=>!u.secondary&&u.sinceK!=null).map(u=>u.sinceK);
     const ns=down??(wrong.length?Math.min(...wrong):null);v.notSet=ns!=null?fmtTime(ns):null;
-    if(inputs&&gap===inputs){v.type='Relay log gap';for(const t of L.timeline)if(t.key===v.key&&/NOT set/.test(t.ev)){t.ev=t.ev.replace('logic NOT set','relay log gap (not a fault)');t.info+=' — a change of this relay is missing from the log'}v.note=(v.note?v.note+' ':'')+'A relay change is missing from the log.';L.viol--;gaps.push(v)}}
+    if(inputs&&gap===inputs){v.type='Logger gap';for(const t of L.timeline)if(t.key===v.key&&/not set/.test(t.ev)){t.ev=t.ev.replace('route not set','data logger gap (not a fault)');t.info+=' — a change of this relay is missing from the log'}v.note=(v.note?v.note+' ':'')+'A relay change is missing from the log.';L.viol--;gaps.push(v)}}
   for(const g of gaps){viol.splice(viol.indexOf(g),1);flick.push(g)}
   // other rows: use the route relay (…RSR) to tell whether the route was set at the time
   // when each wrong relay last changed to the wrong state, and when it came back: for every row and its true values
   {const tim=(el,need,key)=>{const h=hist.get(el)||[];let since=null,back=null;for(const x of h){if(x.key<=key){since=x.st!==need?(since??x.key):null;continue}if(x.st===need){back=x.key;break}}return {since:since!=null?fmt(since):null,back:back!=null?fmt(back):null}};
     for(const v of [...viol,...flick]){for(const u of v.unmet||[]){const c=u.c;if(!c.el||u.since!==undefined||u.was==='not in log'||String(u.was||'').startsWith('only'))continue;const t=tim(c.el,c.need,v.key);u.since=t.since;u.back=t.back}
       for(const x of v.vals||[])if(!x.ok){const t=tim(x.el,x.need,v.key);x.since=t.since;x.back=t.back}}}
-  for(const v of flick){if(v.lastSet!==undefined||v.type==='Track failure?')continue;const L=routes.find(x=>`${x.entry} → ${x.exit}`===v.logic&&x.sno===v.sno);const rsr=L&&L.conds.find(c=>c.kind==='route')?.el;if(!rsr)continue;
+  for(const v of flick){if(v.lastSet!==undefined||v.type==='Suspected track failure')continue;const L=routes.find(x=>`${x.entry} → ${x.exit}`===v.logic&&x.sno===v.sno);const rsr=L&&L.conds.find(c=>c.kind==='route')?.el;if(!rsr)continue;
     const h=hist.get(rsr)||[];let lastUp=null,lastDn=null,next=null;for(const x of h){if(x.key<=v.key){if(x.st==='PICKUP')lastUp=x.key;else lastDn=x.key;continue}if(x.st==='PICKUP'){next=x.key;break}}
     const up=lastUp!=null&&(lastDn==null||lastUp>lastDn);v.rsr=rsr;if(up)v.rsrUp=fmtTime(lastUp);else{v.rsrDn=lastDn!=null?fmtTime(lastDn):null;v.rsrNext=next!=null?fmtTime(next):null}}
   for(const v of flick)for(const u of v.unmet||[])if(u.c.kind==='route')u.secondary=true;
@@ -231,7 +231,7 @@ function verifyKavach(routes,events,opt){
   const sigAsp=new Map();for(const L of routes){const sg=L.sig;if(!sigAsp.has(sg))sigAsp.set(sg,{name:L.entry,set:new Set()});for(const a of L.aspects||[]){const t=String(a[0]||'');for(const [re,suf,lab] of ASP)if(re.test(t)){sigAsp.get(sg).set.add(suf+'|'+lab);if(suf==='HHECR'||suf==='HECR')break}}}
   for(const [sg,{name,set}] of sigAsp){if(/^C\d/.test(name))continue;const red=res.find(naming.red,{s:sg});
     if(!red&&!/^C\d/.test(name))push('Signal aspects',name,sg+'RECR','signal not in the log');
-    else if(red&&!(ops.get(red)?.dn))push('Signal aspects',`${name} (off / cleared)`,red,'red relay never dropped: signal never cleared');
+    else if(red&&!(ops.get(red)?.dn))push('Signal aspects',`${name} (OFF)`,red,'red relay never dropped: signal never taken OFF');
     for(const x of set){const [suf,lab]=x.split('|'),rel=sg+suf,o=ops.get(rel);if(!o)push('Signal aspects',`${name} ${lab}`,rel,'not in the log: aspect never shown');else if(!o.up)push('Signal aspects',`${name} ${lab}`,rel,'never picked up: aspect never shown')}}
   const pts=new Set();for(const L of routes)for(const p of [...L.pn,...L.pr])pts.add(p);
   for(const p of pts){const n=res.find(naming.pointN,{p:norm(p).replace(/\s+/g,'')}),r=res.find(naming.pointR,{p:norm(p).replace(/\s+/g,'')}),on=n&&ops.get(n),or=r&&ops.get(r);

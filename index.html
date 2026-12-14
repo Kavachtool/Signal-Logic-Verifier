@@ -85,22 +85,40 @@ button,.btn,select,input[type=text]{border-radius:10px}
 .lib .tg span{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lib .tg small{color:var(--mut);font-size:12px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.bars div{grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.5em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.mods{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.modb{min-height:36px;font-size:14px;border-radius:99px;background:light-dark(#fff,#0b1726)}.modb.on{background:#10223a;color:#fff;border-color:#10223a}
+#rm .rmdrop{background:var(--card);border:2px dashed var(--line)}#rm .rmdrop.over{border-color:var(--acc)}
+.rchips{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px}
+.rchip{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0;background:var(--bg)}.rchip.on{border-color:var(--ok)}.rchip.opt{border-style:dashed}
+.rchip div{min-width:0;flex:1}.rchip small{display:block;color:var(--mut);overflow-wrap:anywhere;font-size:13px}
+.rchip .mark{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:2px}.rchip.on .mark{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+#rm label.rc{display:flex;gap:8px;align-items:flex-start;margin:8px 0}#rm input[type=number]{font:inherit;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+#rm textarea{width:100%;min-height:150px;font:13px ui-monospace,Consolas,monospace;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}
+.rmwrap{max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:10px}.rmt{font-size:14px}.rmt th{position:sticky;top:0;background:var(--bg);z-index:1;white-space:nowrap}
+.rmt td.m{font-family:ui-monospace,Consolas,monospace;font-size:13px;white-space:nowrap}.rmt td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rmt input.rel{width:200px;min-height:34px;font:13px ui-monospace,Consolas,monospace}
+.rmt tr.check td:first-child{box-shadow:inset 3px 0 var(--acc)}.rmt tr.pass td:first-child{box-shadow:inset 3px 0 var(--ok)}
+.res{font-weight:700;font-size:12px;padding:2px 8px;border-radius:99px;display:inline-block}.res.pass{background:light-dark(#e4f3eb,#14301f);color:var(--ok)}.res.check{background:var(--acc);color:#1b0d00}
+.secs{gap:6px}.secs select,.secs input{min-height:36px;font-size:14px}.secs button{min-height:36px;font-size:14px}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <header><div class="w">
-<h1>Signal logic verifier</h1>
-<p>Checks every route logic in the TOC against the IXL relay log. Files stay on your device.</p>
+<nav id="mods" class="mods" aria-label="Module"></nav>
+<h1 id="app-title">Signal logic verifier</h1>
+<p id="app-lead">Checks every route logic in the TOC against the IXL relay log. Files stay on your device.</p>
+<div class="mod-sv">
 <div class="drops">
  <div class="drop" id="dz-logic"><h2><i>1</i>TOC library</h2><div class="hint">Add Kavach TOCs once (.xls/.xlsx, any number of stations). They are saved and picked automatically by station code.</div>
   <div class="row"><label class="btn pri" style="display:inline-flex;align-items:center" for="f-logic">Add TOC files</label><input type="file" id="f-logic" multiple accept=".xls,.xlsx,.xlsm,.csv,.txt"><select id="s-logic" class="hidden" aria-label="Sheet"></select></div>
-  <div class="st" id="st-logic">Or drop a file here.</div></div>
+  <div class="st" id="st-logic">Or drop a file here.</div>
+  <div class="row secs" id="secs" style="margin-top:8px"></div></div>
  <div class="drop" id="dz-events"><h2><i>2</i>IXL logs</h2><div class="hint">Select all log files of the day, for one or many stations.</div>
   <div class="row"><label class="btn pri" style="display:inline-flex;align-items:center" for="f-events">Choose IXL files</label><input type="file" id="f-events" multiple accept=".xls,.xlsx,.xlsm,.csv,.txt"><select id="s-events" class="hidden" aria-label="Sheet"></select></div>
   <div class="st" id="st-events">Or drop a file here.</div></div>
 </div>
 <div class="row hidden" id="stations" style="margin-top:12px"></div>
+</div>
 
 </div></header>
-<main class="w">
+<main class="w mod-sv">
 <section id="setup">
  <details id="set"><summary>Settings: columns, timings and relay naming rules</summary>
  <div id="map-logic"></div><div id="map-events"></div>
@@ -113,24 +131,60 @@ button,.btn,select,input[type=text]{border-radius:10px}
    <div class="map" id="naming"></div>
    <div class="row" style="margin-top:10px"><button id="b-nreset">Reset to defaults</button></div>
   </details>
-  <div class="gen"><label for="mw">Movement states (a From signal changing to one of these counts as a movement)</label><input type="text" id="mw" value="PASSED, MOVE, MOVEMENT, CROSSED"></div>
-  <div class="gen"><label for="cw">Signal cleared states (signal going to one of these counts as the logic being set)</label><input type="text" id="cw" value="GREEN, YELLOW, YY, DOUBLE YELLOW, OFF, PROCEED"></div>
   <div><label for="df">Dates like 03/04/2026 mean</label><select id="df"><option value="1">Day / month / year</option><option value="0">Month / day / year</option></select></div>
  </div>
- <details class="gen"><summary>Expected file format</summary>
- <p><b>Logic sheet</b>: one row per logic. Required: <code>From Signal</code> and <code>Conditions</code>. Optional: <code>Logic ID</code>, <code>To Signal</code>, <code>Movement Trigger</code>. You can also split conditions over several columns whose header contains "Condition".</p>
- <div class="scroll"><table><thead><tr><th>Logic ID</th><th>From Signal</th><th>To Signal</th><th>Conditions</th><th>Movement Trigger</th></tr></thead><tbody>
- <tr><td>R1</td><td>S1</td><td>S3</td><td>P101=N; P102=N; TC12=CLEAR; S6=RED</td><td></td></tr>
- <tr><td>R3</td><td>S2</td><td>S5</td><td>P103=N; TC21=CLEAR; TC22=CLEAR</td><td>TC21=OCCUPIED</td></tr></tbody></table></div>
- <p>Conditions are <code>Element=State</code>, separated by <code>;</code> or new lines. Use <code>!=</code> for "must not be", and <code>/</code> for alternatives, such as <code>S6=RED/YELLOW</code>.</p>
- <p><b>Event data</b>: one row per state change, with <code>Time</code>, <code>Element</code> and <code>State</code>. Times can be Excel times, <code>2026-12-11 09:29:51</code>, <code>11/12/2026 09:29:51</code> or <code>09:29:51</code>.</p>
- <div class="scroll"><table><thead><tr><th>Time</th><th>Element</th><th>State</th></tr></thead><tbody><tr><td>2026-12-11 09:29:04</td><td>S1</td><td>GREEN</td></tr><tr><td>2026-12-11 09:29:51</td><td>S1</td><td>PASSED</td></tr></tbody></table></div>
- <p><b>How it decides</b>: it replays the events in time order and keeps the latest state of every element. A movement is the From signal changing to a movement state, or the logic's own Movement Trigger. At that moment, before the trigger row is applied, every condition must hold. If several logics start at the same signal, the movement is fine when any of them holds; otherwise the closest one is reported. A logic counts as set when its signal clears while all its conditions hold. Elements not seen yet in the data count as unknown, so not met.</p>
-
- </details>
  </details>
  <div id="warn"></div>
 </section>
 <section id="results" class="hidden"></section>
 </main>
+<main class="w hidden" id="rm">
+<section>
+ <div class="drop rmdrop" id="rm-drop"><h2>Files</h2><div class="hint">Template (Kavach Relay column) and DL report for name matching, plus the IXL log for the comparison. Drop them here in any order; several DL report or IXL files are joined.</div>
+  <div class="row"><label class="btn pri" style="display:inline-flex;align-items:center" for="rm-file">Choose files</label><input type="file" id="rm-file" multiple accept=".xls,.xlsx,.xlsm,.csv,.txt"></div>
+  <ul class="rchips" id="rm-chips"></ul>
+  <p class="note" id="rm-msg" role="status" aria-live="polite"></p></div>
+ <details id="rm-settings"><summary>Settings</summary>
+  <p class="note">The first three settings and the next two options only apply when comparing with the IXL file.</p>
+  <div class="map">
+   <label>Time limit (seconds)<br><small class="note">A pickup or drop inside this limit counts as matching.</small><input type="number" id="rm-lim" min="0" step="0.5"></label>
+   <label>Pass when this % of events match<br><small class="note">Share of the day's events that must be inside the limit.</small><input type="number" id="rm-pct" min="1" max="100"></label>
+   <label>Clock difference (seconds)<br><small class="note">Kavach minus railway. Leave empty to find it automatically.</small><input type="number" id="rm-off" step="0.1" placeholder="automatic"></label>
+   <label>Event shown in the final sheet<br><small class="note">Every event is checked; one is shown per line.</small><select id="rm-rep"><option value="median">Typical (median)</option><option value="first">First of the day</option><option value="worst">Worst</option><option value="best">Best</option></select></label>
+  </div>
+  <label class="rc"><input type="checkbox" id="rm-auto"><span><b>Use the relay found by time when the name does not fit.</b> Turn off to keep the name match and only list the recommendations.</span></label>
+  <label class="rc"><input type="checkbox" id="rm-inv"><span><b>Also try the opposite event.</b> Some Kavach pickups are logged as a drop on the railway side, and the reverse.</span></label>
+  <label class="rc"><input type="checkbox" id="rm-keep"><span><b>Keep names already in the template.</b> If the template has a Railway Relay column filled in, those names are tried first.</span></label>
+ </details>
+ <details id="rm-rules"><summary>Rules</summary>
+  <p class="note">One rule per line. <code>hecr or hbpr</code> uses a BPR signal when a number has no ECR one, <code>ignore k</code> also tries the name without k, <code>wkr = wk1r</code> tries WK1R before WKR, <code>skip text</code> leaves out Kavach names that start with that text. Lines starting with # are off.</p>
+  <textarea id="rm-simple" spellcheck="false" aria-label="Rules"></textarea>
+  <p><button type="button" id="rm-reset">Reset rules</button></p>
+ </details>
+</section>
+<section id="rm-out" hidden>
+ <h2>Pickup and drop comparison</h2>
+ <div class="figs" id="rm-summary"></div>
+ <p class="note" id="rm-window"></p>
+ <div id="rm-tools">
+  <div class="row" style="margin:10px 0"><button type="button" class="pri" id="rm-dlx">Download final sheet (.xlsx)</button><button type="button" id="rm-dlc">Download template with names (.csv)</button></div>
+  <div class="row tfrow"><div id="rm-filters" class="pills" role="group" aria-label="Show"></div><input type="search" id="rm-q" placeholder="Search a relay" aria-label="Search a relay" style="flex:1 1 200px"></div>
+  <div class="scroll rmwrap"><table class="rmt"><thead><tr><th>Kavach relay</th><th>Event</th><th>Railway relay</th><th>Railway time</th><th>Kavach time</th><th>Diff (s)</th><th>Events inside</th><th>Result</th><th>How it was found</th></tr></thead><tbody id="rm-tbody"></tbody></table></div>
+  <p class="note" id="rm-more"></p>
+  <p class="note">To change a line, type another relay name in the Railway relay box, or press a Use button. Only that relay is checked again. The difference is Kavach time minus railway time.</p>
+ </div>
+</section>
+<section id="rm-nameOut" hidden>
+ <h2>Relay names</h2>
+ <div class="figs" id="rm-nsummary"></div>
+ <div class="row" style="margin:10px 0"><button type="button" class="pri" id="rm-ndl">Download template with names (.csv)</button></div>
+ <div class="row tfrow"><div id="rm-nfilters" class="pills" role="group" aria-label="Show"></div><input type="search" id="rm-nq" placeholder="Search a relay" aria-label="Search a relay" style="flex:1 1 200px"></div>
+ <div class="scroll rmwrap"><table class="rmt"><thead><tr><th>Kavach relay</th><th>Railway relay</th><th>How it was found</th><th>Other names that fit</th></tr></thead><tbody id="rm-ntbody"></tbody></table></div>
+ <p class="note" id="rm-nmore"></p>
+ <p class="note">To change a line, type a relay name from the DL report in the Railway relay box, or press a Use button.</p>
+</section>
+
+<datalist id="rm-names"></datalist>
+</main>
+
 <script src="app.js"></script></body></html>

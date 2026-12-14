@@ -69,23 +69,6 @@ function autoMap(kind,headers){
       else if(m[role]==null&&re.test(h)){m[role]=i;return}}});
   return m}
 /* ---------- conditions ---------- */
-function parseCond(s){
-  s=String(s).trim();if(!s)return null;
-  const m=s.match(/^(.+?)\s*(!=|<>|=|:)\s*(.+)$/);
-  if(!m)return {bad:true,text:s};
-  return {el:norm(m[1]),neg:m[2]!=='='&&m[2]!==':',vals:new Set(m[3].split('/').map(norm)),text:`${m[1].trim()} ${m[2]==='='||m[2]===':'?'=':'≠'} ${m[3].trim()}`}}
-const splitConds=t=>String(t??'').split(/[;,\n|]+|\s+AND\s+/i).map(parseCond).filter(Boolean);
-function buildLogics(rows,map){
-  const h=headerRow(rows),out=[],warn=[];
-  for(let i=h+1;i<rows.length;i++){const r=rows[i]||[];
-    const from=norm(r[map.from]);if(!from)continue;
-    const to=map.to!=null?norm(r[map.to]):'';
-    const conds=[];for(const ci of map.cond||[])for(const c of splitConds(r[ci])){if(c.bad)warn.push(`Row ${i+1}: "${c.text}" has no "=" so it was skipped`);else conds.push(c)}
-    let trigger=null;if(map.trigger!=null&&String(r[map.trigger]??'').trim()){trigger=parseCond(r[map.trigger]);if(trigger?.bad){warn.push(`Row ${i+1}: trigger "${trigger.text}" has no "="`);trigger=null}}
-    const id=map.id!=null&&String(r[map.id]??'').trim()?String(r[map.id]).trim():(to?`${from} → ${to}`:from);
-    out.push({id,from,to,conds,trigger,row:i+1})}
-  return {logics:out,warn}}
-/* ---------- time ---------- */
 function timeKey(v,dayFirst=true){
   if(typeof v==='number')return v<1?Math.round(v*864e5):Math.round((v-25569)*864e5);
   const s=String(v??'').trim();if(!s)return NaN;
@@ -111,31 +94,3 @@ function buildEvents(rows,map,dayFirst){
   // overlapping log files repeat the same rows: keep one of each (same time, relay, state, sequence number and image flag)
   {const seen=new Set();let w=0;for(const e of ev){const k=e.key+'|'+e.el+'|'+e.st+'|'+e.seq+'|'+e.img;if(seen.has(k))continue;seen.add(k);ev[w++]=e}ev.length=w}
   return {events:ev,badTimes:bad}}
-/* ---------- verification engine ---------- */
-function verify(logics,events,moveWords,clearWords=[]){
-  const MW=new Set(moveWords.map(norm).filter(Boolean)),CW=new Set(clearWords.map(norm).filter(Boolean));
-  const state=new Map(),byEl=new Map(),trig=new Map(),bySig=new Map(),known=new Set();
-  const add=(m,k,v)=>{if(!m.has(k))m.set(k,[]);m.get(k).push(v)};
-  logics.forEach((L,li)=>{Object.assign(L,{ok:L.conds.map(()=>false),unmet:L.conds.length,sets:0,met:0,clears:0,moves:0,viol:0});
-    L.conds.forEach((c,ci)=>add(byEl,c.el,[li,ci]));known.add(L.from);
-    if(L.trigger)add(trig,L.trigger.el,li);else add(bySig,L.from,li)});
-  const viol=[],moves=[];
-  const unmetList=L=>L.conds.filter((c,i)=>!L.ok[i]).map(c=>({c,was:state.has(c.el)?state.get(c.el):null}));
-  const check=(e,cands,how,type)=>{
-    const mv=type==='Movement',ok=cands.find(li=>logics[li].unmet===0);
-    if(ok!=null){const L=logics[ok];if(mv){L.moves++;moves.push({e,li:ok,ok:true})}else{L.clears++;L.sets++}return}
-    const best=cands.reduce((a,b)=>logics[b].unmet<logics[a].unmet?b:a);const L=logics[best];
-    if(mv){L.moves++;moves.push({e,li:best,ok:false})}else L.clears++;
-    L.viol++;
-    viol.push({type,time:e.time,key:e.key,row:e.row,signal:L.from,logic:L.id,to:L.to,how,others:cands.length-1,unmet:unmetList(L)})};
-  for(const e of events){
-    for(const li of trig.get(e.el)||[])if(logics[li].trigger.vals.has(e.st)!==logics[li].trigger.neg)check(e,[li],`${e.el} ${e.st}`,'Movement');
-    if(CW.has(e.st)&&state.get(e.el)!==e.st){const c=logics.map((L,i)=>L.from===e.el?i:-1).filter(i=>i>=0);if(c.length)check(e,c,`${e.el} ${e.st}`,'Signal cleared')}
-    if(MW.has(e.st)){const c=bySig.get(e.el);
-      if(c)check(e,c,`${e.el} ${e.st}`,'Movement');
-      else if(!known.has(e.el)&&!trig.has(e.el))viol.push({type:'No logic defined',time:e.time,key:e.key,row:e.row,signal:e.el,logic:'',to:'',how:`${e.el} ${e.st}`,others:0,unmet:[],nologic:true})}
-    if(state.get(e.el)===e.st)continue;state.set(e.el,e.st);
-    for(const [li,ci] of byEl.get(e.el)||[]){const L=logics[li],c=L.conds[ci];
-      const now=c.vals.has(e.st)!==c.neg;
-      if(now!==L.ok[ci]){L.ok[ci]=now;L.unmet+=now?-1:1;if(L.unmet===0)L.met++}}}
-  return {viol,moves}}
